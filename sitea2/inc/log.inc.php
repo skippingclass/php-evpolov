@@ -1,6 +1,6 @@
 <?php
 $dt = time();
-$page = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
-$ref = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
+$page = $_SERVER['REQUEST_URI'];
+$ref = $_SERVER['HTTP_REFERER'] ?? '';
 $path = "$dt|$page|$ref\n";
 file_put_contents('log/' . PATH_LOG, $path, FILE_APPEND);

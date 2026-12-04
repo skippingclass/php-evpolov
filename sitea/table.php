@@ -19,7 +19,7 @@ $color = ($color ?? '') ? $color : 'yellow';
   <br />
   <label>Цвет: </label>
   <br />
-  <input name='color' type='text' value="<?= htmlspecialchars($color) ?>" />
+  <input name='color' type='color' value="<?= htmlspecialchars($color) ?>" />
   <br />
   <br />
   <input type='submit' value='Создать' />
