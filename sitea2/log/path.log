@@ -72,3 +72,7 @@
 1796963909|/index.php?id=log|http://sitea2.loc/index.php?id=contact
 1796963912|/index.php?id=info|http://sitea2.loc/index.php?id=log
 1796963913|/index.php?id=gbook|http://sitea2.loc/index.php?id=info
+1796964817|/index.php?id=gbook&del=14|http://sitea2.loc/index.php?id=gbook
+1796964817|/index.php?id=gbook|http://sitea2.loc/index.php?id=gbook&del=14
+1796964922|/|
+1796964924|/index.php?id=gbook|http://sitea2.loc/
