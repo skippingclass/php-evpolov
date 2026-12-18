@@ -554,41 +554,11 @@
 <li><strong>Количество таблиц в БД <code>lpr_evpolov</code>:</strong> <strong>9 таблиц</strong> (<code>cache</code>, <code>cache_locks</code>, <code>failed_jobs</code>, <code>job_batches</code>, <code>jobs</code>, <code>migrations</code>, <code>password_reset_tokens</code>, <code>sessions</code>, <code>users</code>).</li>
 <li><strong>Откуда они взялись:</strong> 8 прикладных служебных таблиц созданы тремя стандартными миграциями Laravel из <code>database/migrations/0001_01_01_*</code> (пользователи/сессии, кеш, очереди), а таблица <code>migrations</code> создана самим Artisan для учёта применённых миграций.</li>
 </ul>
-<pre><code class="language-text"> MySQL ................................................... 8.4.8
- Connection .............................................. mysql
- Database ................................................ lpr_evpolov
- Host .................................................... MySQL-8.4
- Port .................................................... 3306
-
- lpr_evpolov / cache ..................................... 16.00 KB
- lpr_evpolov / cache_locks ............................... 16.00 KB
- lpr_evpolov / failed_jobs ............................... 16.00 KB
- lpr_evpolov / job_batches ............................... 16.00 KB
- lpr_evpolov / jobs ...................................... 16.00 KB
- lpr_evpolov / migrations ................................ 16.00 KB
- lpr_evpolov / password_reset_tokens ..................... 16.00 KB
- lpr_evpolov / sessions .................................. 16.00 KB
- lpr_evpolov / users ..................................... 16.00 KB
-</code></pre>
+<figure class="m3-shot"><img src="screenshots/10-cmd-db-show.png" alt="Вывод команды php artisan db:show в командной строке Windows 11"><figcaption>Вывод команды php artisan db:show в командной строке Windows 11</figcaption></figure>
 
 <h3>Наблюдение 2. Внешний ключ таблицы <code>dishes</code></h3>
 <p>Результат <code>SHOW CREATE TABLE dishes;</code> (и <code>php artisan db:table dishes</code>):</p>
-<pre><code class="language-sql">CREATE TABLE `dishes` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `menu_section_id` bigint unsigned NOT NULL,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `weight_g` int unsigned NOT NULL,
-  `price` decimal(10,2) NOT NULL,
-  `calories` int unsigned NOT NULL,
-  `is_vegan` tinyint(1) NOT NULL DEFAULT '0',
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `dishes_menu_section_id_foreign` (`menu_section_id`),
-  CONSTRAINT `dishes_menu_section_id_foreign` FOREIGN KEY (`menu_section_id`)
-    REFERENCES `menu_sections` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-</code></pre>
+<figure class="m3-shot"><img src="screenshots/11-cmd-show-create-table.png" alt="Вывод SHOW CREATE TABLE dishes в командной строке Windows 11"><figcaption>Вывод SHOW CREATE TABLE dishes в командной строке Windows 11</figcaption></figure>
 <ul>
 <li><strong>Полное имя ограничения внешнего ключа:</strong> <code>dishes_menu_section_id_foreign</code>.</li>
 <li><strong>Действие при удалении родителя (<code>ON DELETE</code>):</strong> <code>ON DELETE CASCADE</code> (соответствует параметру <code>ON_DELETE = cascade</code> для нечётного <code>N = 9</code>).</li>
@@ -596,23 +566,7 @@
 
 <h3>Наблюдение 3. Сидер, <code>SEED</code>, <code>PARENTS</code> и удаление родителя</h3>
 <p>Вывод команд в <code>php artisan tinker</code> после <code>php artisan migrate:fresh --seed</code>:</p>
-<pre><code class="language-text">&gt; Dish::count();
-21
-
-&gt; MenuSection::withCount('dishes')-&gt;get()-&gt;pluck('dishes_count', 'name');
-Array
-(
-    [Блюда на гриле] =&gt; 8
-    [Авторские блюда] =&gt; 8
-    [Детское меню] =&gt; 5
-)
-
-&gt; MenuSection::first()-&gt;delete();
-Deleting first section: Блюда на гриле (id=1)
-
-&gt; Dish::count();
-13
-</code></pre>
+<figure class="m3-shot"><img src="screenshots/12-cmd-tinker-seed-cascade.png" alt="Наблюдение 3: проверка SEED, PARENTS и ON DELETE CASCADE в Tinker"><figcaption>Наблюдение 3: проверка SEED, PARENTS и ON DELETE CASCADE в Tinker</figcaption></figure>
 <ul>
 <li><strong>Совпадение с параметрами:</strong> создано <strong>21</strong> блюдо (<code>SEED = 21</code>) и <strong>3</strong> раздела меню (<code>PARENTS = 3</code>), сумма блюд по разделам: <code>8 + 8 + 5 = 21</code>.</li>
 <li><strong>Удаление родителя:</strong> после удаления первого раздела «Блюда на гриле» (в котором было 8 блюд) осталось <strong>13</strong> блюд (<code>21 − 8 = 13</code>). Ошибки не возникло, так как для <code>N = 9</code> задано <code>ON_DELETE = cascade</code> (<code>cascadeOnDelete()</code>), и СУБД автоматически удалила все дочерние строки таблицы <code>dishes</code>, ссылавшиеся на удалённый раздел.</li>
@@ -620,19 +574,7 @@ Deleting first section: Блюда на гриле (id=1)
 
 <h3>Наблюдение 4. Проблема N+1 (<code>PER_PAGE = 4</code>)</h3>
 <p>Сравнение числа SQL-запросов в <code>php artisan tinker</code> при <code>PER_PAGE = 4</code>:</p>
-<pre><code class="language-text">Without with(): 6
- 1. select count(*) as `aggregate` from `dishes`
- 2. select * from `dishes` limit 4 offset 0
- 3. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
- 4. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
- 5. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
- 6. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
-
-With with(): 3
- 1. select count(*) as `aggregate` from `dishes`
- 2. select * from `dishes` limit 4 offset 0
- 3. select * from `menu_sections` where `menu_sections`.`id` in (1, 2, 3)
-</code></pre>
+<figure class="m3-shot"><img src="screenshots/13-cmd-tinker-n1.png" alt="Наблюдение 4: сравнение числа SQL-запросов без with() и с with()"><figcaption>Наблюдение 4: сравнение числа SQL-запросов без with() и с with()</figcaption></figure>
 <ul>
 <li><strong>Без <code>with('menuSection')</code>:</strong> <strong>6</strong> запросов.</li>
 <li><strong>С <code>with('menuSection')</code>:</strong> <strong>3</strong> запроса.</li>
@@ -698,9 +640,7 @@ HTML-форма и выпадающий список работают на ст�
 <ul>
 <li><strong>Вывод терминала:</strong></li>
 </ul>
-<pre><code class="language-text">PS C:\OSPanel\home\kife-lpr19&gt; php -v
-php : The term 'php' is not recognized as the name of a cmdlet, function, script file, or operable program.
-</code></pre>
+<figure class="m3-shot"><img src="screenshots/14-cmd-error-php-not-found.png" alt="Ошибка запуска php -v без пути к модулю OSPanel и решение"><figcaption>Ошибка запуска php -v без пути к модулю OSPanel и решение</figcaption></figure>
 <ul>
 <li><strong>Причина:</strong> в OSPanel 6 модули PHP изолированы и не добавляются автоматически в глобальный системный <code>PATH</code> Windows; исполняемый файл нужной версии находится по пути <code>C:\OSPanel\modules\PHP-8.4\php.exe</code>.</li>
 <li><strong>Исправление:</strong> все команды <code>artisan</code> и <code>phpunit</code> запускались через <code>C:\OSPanel\modules\PHP-8.4\php.exe</code> (версия PHP 8.4.19) из каталога <code>C:\OSPanel\home\kife-lpr19\lpr-evpo</code>.</li>
@@ -1567,18 +1507,8 @@ Laravel ориентируется на таблицу <code>migrations</code>: 
 </ol>
 
 <div class="m3-section-header"><span class="m3-section-num">7</span><span class="m3-section-title">Git и тестирование</span></div>
-<p>История коммитов ЛПР № 19:</p>
-<pre><code class="language-text">1f1fcf8 ЛПР19 ⭐: задания повышенного уровня
-6f3e3e9 ЛПР19 п.6: CRUD
-27b4d3f ЛПР19 п.5: формы и валидация
-b141185 ЛПР19 п.4: список
-aedb1ea ЛПР19 п.3: изменение таблицы, фабрики, сидер
-414cc8a ЛПР19 п.2: миграции и модели
-</code></pre>
-<p>Полный вывод <code>git log --date=iso --stat</code> сохранён в файле <code>git-log-lpr19.txt</code> (в корне репозитория и в папке <code>report19/</code>).</p>
-<p>Результат автоматических тестов (<code>php artisan test</code>):</p>
-<pre><code class="language-text">20 passed (82 assertions)
-</code></pre>
+<p>История коммитов ЛПР № 19 (полный вывод <code>git log --date=iso --stat</code> сохранён в <code>git-log-lpr19.txt</code>) и результат автоматических тестов (<code>php artisan test</code>):</p>
+<figure class="m3-shot"><img src="screenshots/15-cmd-git-log-tests.png" alt="История коммитов git log и успешный запуск php artisan test (20 passed)"><figcaption>История коммитов git log и успешный запуск php artisan test (20 passed)</figcaption></figure>
 
   </main>
 </body>

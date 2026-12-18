@@ -60,23 +60,7 @@
 - **Количество таблиц в БД `lpr_evpolov`:** **9 таблиц** (`cache`, `cache_locks`, `failed_jobs`, `job_batches`, `jobs`, `migrations`, `password_reset_tokens`, `sessions`, `users`).
 - **Откуда они взялись:** 8 прикладных служебных таблиц созданы тремя стандартными миграциями Laravel из `database/migrations/0001_01_01_*` (пользователи/сессии, кеш, очереди), а таблица `migrations` создана самим Artisan для учёта применённых миграций.
 
-```text
- MySQL ................................................... 8.4.8
- Connection .............................................. mysql
- Database ................................................ lpr_evpolov
- Host .................................................... MySQL-8.4
- Port .................................................... 3306
-
- lpr_evpolov / cache ..................................... 16.00 KB
- lpr_evpolov / cache_locks ............................... 16.00 KB
- lpr_evpolov / failed_jobs ............................... 16.00 KB
- lpr_evpolov / job_batches ............................... 16.00 KB
- lpr_evpolov / jobs ...................................... 16.00 KB
- lpr_evpolov / migrations ................................ 16.00 KB
- lpr_evpolov / password_reset_tokens ..................... 16.00 KB
- lpr_evpolov / sessions .................................. 16.00 KB
- lpr_evpolov / users ..................................... 16.00 KB
-```
+![Вывод команды php artisan db:show в командной строке Windows 11](screenshots/10-cmd-db-show.png)
 
 ---
 
@@ -84,23 +68,7 @@
 
 Результат `SHOW CREATE TABLE dishes;` (и `php artisan db:table dishes`):
 
-```sql
-CREATE TABLE `dishes` (
-  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `menu_section_id` bigint unsigned NOT NULL,
-  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `weight_g` int unsigned NOT NULL,
-  `price` decimal(10,2) NOT NULL,
-  `calories` int unsigned NOT NULL,
-  `is_vegan` tinyint(1) NOT NULL DEFAULT '0',
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `dishes_menu_section_id_foreign` (`menu_section_id`),
-  CONSTRAINT `dishes_menu_section_id_foreign` FOREIGN KEY (`menu_section_id`)
-    REFERENCES `menu_sections` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-```
+![Вывод SHOW CREATE TABLE dishes в командной строке Windows 11](screenshots/11-cmd-show-create-table.png)
 
 - **Полное имя ограничения внешнего ключа:** `dishes_menu_section_id_foreign`.
 - **Действие при удалении родителя (`ON DELETE`):** `ON DELETE CASCADE` (соответствует параметру `ON_DELETE = cascade` для нечётного `N = 9`).
@@ -111,24 +79,7 @@ CREATE TABLE `dishes` (
 
 Вывод команд в `php artisan tinker` после `php artisan migrate:fresh --seed`:
 
-```text
-> Dish::count();
-21
-
-> MenuSection::withCount('dishes')->get()->pluck('dishes_count', 'name');
-Array
-(
-    [Блюда на гриле] => 8
-    [Авторские блюда] => 8
-    [Детское меню] => 5
-)
-
-> MenuSection::first()->delete();
-Deleting first section: Блюда на гриле (id=1)
-
-> Dish::count();
-13
-```
+![Наблюдение 3: проверка SEED, PARENTS и ON DELETE CASCADE в Tinker](screenshots/12-cmd-tinker-seed-cascade.png)
 
 - **Совпадение с параметрами:** создано **21** блюдо (`SEED = 21`) и **3** раздела меню (`PARENTS = 3`), сумма блюд по разделам: `8 + 8 + 5 = 21`.
 - **Удаление родителя:** после удаления первого раздела «Блюда на гриле» (в котором было 8 блюд) осталось **13** блюд (`21 − 8 = 13`). Ошибки не возникло, так как для `N = 9` задано `ON_DELETE = cascade` (`cascadeOnDelete()`), и СУБД автоматически удалила все дочерние строки таблицы `dishes`, ссылавшиеся на удалённый раздел.
@@ -139,20 +90,7 @@ Deleting first section: Блюда на гриле (id=1)
 
 Сравнение числа SQL-запросов в `php artisan tinker` при `PER_PAGE = 4`:
 
-```text
-Without with(): 6
- 1. select count(*) as `aggregate` from `dishes`
- 2. select * from `dishes` limit 4 offset 0
- 3. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
- 4. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
- 5. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
- 6. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
-
-With with(): 3
- 1. select count(*) as `aggregate` from `dishes`
- 2. select * from `dishes` limit 4 offset 0
- 3. select * from `menu_sections` where `menu_sections`.`id` in (1, 2, 3)
-```
+![Наблюдение 4: сравнение числа SQL-запросов без with() и с with()](screenshots/13-cmd-tinker-n1.png)
 
 - **Без `with('menuSection')`:** **6** запросов.
 - **С `with('menuSection')`:** **3** запроса.
@@ -190,10 +128,8 @@ HTML-форма и выпадающий список работают на ст�
 ### Ошибка 2. Команда `php` не найдена в стандартной консоли PowerShell
 
 - **Вывод терминала:**
-```text
-PS C:\OSPanel\home\kife-lpr19> php -v
-php : The term 'php' is not recognized as the name of a cmdlet, function, script file, or operable program.
-```
+
+![Ошибка запуска php -v без пути к модулю OSPanel и решение](screenshots/14-cmd-error-php-not-found.png)
 - **Причина:** в OSPanel 6 модули PHP изолированы и не добавляются автоматически в глобальный системный `PATH` Windows; исполняемый файл нужной версии находится по пути `C:\OSPanel\modules\PHP-8.4\php.exe`.
 - **Исправление:** все команды `artisan` и `phpunit` запускались через `C:\OSPanel\modules\PHP-8.4\php.exe` (версия PHP 8.4.19) из каталога `C:\OSPanel\home\kife-lpr19\lpr-evpo`.
 
@@ -1125,21 +1061,6 @@ Route::get('/hello/{name?}', function (string $name = 'гость') {
 
 ## 7. Git и тестирование
 
-История коммитов ЛПР № 19:
+История коммитов ЛПР № 19 (полный вывод `git log --date=iso --stat` сохранён в `git-log-lpr19.txt`) и результат автоматических тестов (`php artisan test`):
 
-```text
-1f1fcf8 ЛПР19 ⭐: задания повышенного уровня
-6f3e3e9 ЛПР19 п.6: CRUD
-27b4d3f ЛПР19 п.5: формы и валидация
-b141185 ЛПР19 п.4: список
-aedb1ea ЛПР19 п.3: изменение таблицы, фабрики, сидер
-414cc8a ЛПР19 п.2: миграции и модели
-```
-
-Полный вывод `git log --date=iso --stat` сохранён в файле `git-log-lpr19.txt` (в корне репозитория и в папке `report19/`).
-
-Результат автоматических тестов (`php artisan test`):
-
-```text
-20 passed (82 assertions)
-```
+![История коммитов git log и успешный запуск php artisan test (20 passed)](screenshots/15-cmd-git-log-tests.png)
