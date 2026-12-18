@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DishRequest;
 use App\Models\Dish;
+use App\Models\MenuSection;
 use Illuminate\Http\Request;
 
 class DishController extends Controller
@@ -31,15 +33,23 @@ class DishController extends Controller
      */
     public function create()
     {
-        //
+        return view('dishes.form', [
+            'title' => 'Новое блюдо',
+            'dish' => new Dish(),
+            'sections' => MenuSection::orderBy('sort_order')->orderBy('name')->get(),
+        ]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(DishRequest $request)
     {
-        //
+        $dish = Dish::create($request->validated());
+
+        return redirect()
+            ->route('dishes.index')
+            ->with('status', "Добавлено: {$dish->name} (id {$dish->id})");
     }
 
     /**
@@ -47,15 +57,23 @@ class DishController extends Controller
      */
     public function edit(Dish $dish)
     {
-        //
+        return view('dishes.form', [
+            'title' => 'Редактирование блюда',
+            'dish' => $dish,
+            'sections' => MenuSection::orderBy('sort_order')->orderBy('name')->get(),
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Dish $dish)
+    public function update(DishRequest $request, Dish $dish)
     {
-        //
+        $dish->update($request->validated());
+
+        return redirect()
+            ->route('dishes.index')
+            ->with('status', "Изменения сохранены: {$dish->name}");
     }
 
     /**
@@ -63,6 +81,11 @@ class DishController extends Controller
      */
     public function destroy(Dish $dish)
     {
-        //
+        $name = $dish->name;
+        $dish->delete();
+
+        return redirect()
+            ->route('dishes.index')
+            ->with('status', "Удалено: {$name}");
     }
 }
