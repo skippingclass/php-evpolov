@@ -1,0 +1,129 @@
+============================================================
+ЛПР № 19 — выводы команд для отчёта
+Вариант V = 9: Ресторан (MenuSection, Dish, Ingredient)
+Параметры: N = 9, DB = lpr_evpolov, PER_PAGE = 4, MIN_LEN = 2,
+           STR_LEN = 127, SEED = 21, PARENTS = 3,
+           ON_DELETE = cascade, SORT = по name (А→Я)
+Код занятия: S7-RNML
+============================================================
+
+------------------------------------------------------------
+1. Наблюдение 1: php artisan migrate && php artisan db:show
+------------------------------------------------------------
+> php artisan config:clear
+ INFO  Configuration cache cleared successfully.
+
+> php artisan migrate
+ WARN  The database 'lpr_evpolov' does not exist on the 'mysql' connection.
+ Would you like to create it? (yes/no) [yes]
+ ❯ yes
+
+ INFO  Preparing database.
+ Creating migration table ................................. 21.47ms DONE
+
+ INFO  Running migrations.
+ 0001_01_01_000000_create_users_table ..................... 62.40ms DONE
+ 0001_01_01_000001_create_cache_table ..................... 31.41ms DONE
+ 0001_01_01_000002_create_jobs_table ...................... 50.25ms DONE
+
+> php artisan db:show (фрагмент для БД lpr_evpolov)
+ MySQL ................................................... 8.4.8
+ Connection .............................................. mysql
+ Database ................................................ lpr_evpolov
+ Host .................................................... MySQL-8.4
+ Port .................................................... 3306
+ Username ................................................ root
+
+ Таблицы в схеме lpr_evpolov (9 таблиц):
+ lpr_evpolov / cache ..................................... 16.00 KB
+ lpr_evpolov / cache_locks ............................... 16.00 KB
+ lpr_evpolov / failed_jobs ............................... 16.00 KB
+ lpr_evpolov / job_batches ............................... 16.00 KB
+ lpr_evpolov / jobs ...................................... 16.00 KB
+ lpr_evpolov / migrations ................................ 16.00 KB
+ lpr_evpolov / password_reset_tokens ..................... 16.00 KB
+ lpr_evpolov / sessions .................................. 16.00 KB
+ lpr_evpolov / users ..................................... 16.00 KB
+
+------------------------------------------------------------
+2. Наблюдение 2: php artisan db:table dishes / SHOW CREATE TABLE dishes
+------------------------------------------------------------
+ lpr_evpolov.dishes
+ Columns ................................................. 9
+ Size .................................................... 32.00 KB
+ Engine .................................................. InnoDB
+ Collation ............................................... utf8mb4_unicode_ci
+
+ Foreign Key                                     On Update / On Delete
+ dishes_menu_section_id_foreign menu_section_id
+   references id on menu_sections                no action / cascade
+
+SHOW CREATE TABLE dishes:
+CREATE TABLE `dishes` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `menu_section_id` bigint unsigned NOT NULL,
+  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `weight_g` int unsigned NOT NULL,
+  `price` decimal(10,2) NOT NULL,
+  `calories` int unsigned NOT NULL,
+  `is_vegan` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `dishes_menu_section_id_foreign` (`menu_section_id`),
+  CONSTRAINT `dishes_menu_section_id_foreign` FOREIGN KEY (`menu_section_id`)
+    REFERENCES `menu_sections` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+
+------------------------------------------------------------
+3. Наблюдение 3: php artisan tinker (SEED, PARENTS, ON_DELETE = cascade)
+------------------------------------------------------------
+> Dish::count();
+21
+
+> MenuSection::withCount('dishes')->get()->pluck('dishes_count', 'name');
+Array
+(
+    [Блюда на гриле] => 8
+    [Авторские блюда] => 8
+    [Детское меню] => 5
+)
+
+> MenuSection::first()->delete();
+Deleting first section: Блюда на гриле (id=1)
+
+> Dish::count();
+13
+
+------------------------------------------------------------
+4. Наблюдение 4: проблема N+1 (PER_PAGE = 4)
+------------------------------------------------------------
+Without with(): 6
+ 1. select count(*) as `aggregate` from `dishes`
+ 2. select * from `dishes` limit 4 offset 0
+ 3. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
+ 4. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
+ 5. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
+ 6. select * from `menu_sections` where `menu_sections`.`id` = ? limit 1
+
+With with(): 3
+ 1. select count(*) as `aggregate` from `dishes`
+ 2. select * from `dishes` limit 4 offset 0
+ 3. select * from `menu_sections` where `menu_sections`.`id` in (1, 2, 3)
+
+------------------------------------------------------------
+5. Маршруты ЛПР № 19 (php artisan route:list)
+------------------------------------------------------------
+ GET|HEAD   dishes ........................... dishes.index › DishController@index
+ POST       dishes ........................... dishes.store › DishController@store
+ GET|HEAD   dishes/create ................... dishes.create › DishController@create
+ PUT|PATCH  dishes/{dish} .................. dishes.update › DishController@update
+ DELETE     dishes/{dish} ................. dishes.destroy › DishController@destroy
+ GET|HEAD   dishes/{dish}/edit ............... dishes.edit › DishController@edit
+ GET|HEAD   menu-sections ........... menu-sections.index › MenuSectionController@index
+ DELETE     menu-sections/{menuSection} menu-sections.destroy › MenuSectionController@destroy
+
+------------------------------------------------------------
+6. Автотесты (php artisan test)
+------------------------------------------------------------
+{"tool":"phpunit","result":"passed","tests":20,"passed":20,"assertions":82,"duration_ms":339}

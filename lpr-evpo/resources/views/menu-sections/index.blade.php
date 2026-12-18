@@ -6,10 +6,6 @@
         <a href="{{ route('dishes.index') }}" class="btn btn-outline-secondary align-self-center">&larr; К блюдам</a>
     </div>
 
-    <div class="alert alert-info">
-        Правило внешнего ключа для вашего варианта (N = 9, нечётный): <code>ON DELETE CASCADE</code> — при удалении раздела меню все связанные блюда также будут удалены.
-    </div>
-
     <table class="table table-striped align-middle">
         <thead>
             <tr>
