@@ -36,6 +36,8 @@ class DishRequest extends FormRequest
             'price' => ['required', 'numeric', 'between:1,100000'],
             'calories' => ['required', 'integer', 'between:0,5000'],
             'is_vegan' => ['boolean'],
+            'ingredients' => ['nullable', 'array'],
+            'ingredients.*' => ['integer', 'exists:ingredients,id'],
         ];
     }
 

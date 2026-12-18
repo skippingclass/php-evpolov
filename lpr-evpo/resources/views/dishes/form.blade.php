@@ -79,6 +79,26 @@
             <label class="form-check-label" for="is_vegan">Веганское блюдо</label>
         </div>
 
+        @php
+            $selectedIngredients = old('ingredients', $dish->exists ? $dish->ingredients->pluck('id')->all() : []);
+        @endphp
+        <div class="mb-3">
+            <label class="form-label d-block">Ингредиенты (M:N)</label>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach ($ingredients as $ingredient)
+                    <div class="form-check">
+                        <input id="ing-{{ $ingredient->id }}" type="checkbox" name="ingredients[]"
+                               value="{{ $ingredient->id }}" class="form-check-input"
+                               @checked(in_array($ingredient->id, $selectedIngredients))>
+                        <label class="form-check-label" for="ing-{{ $ingredient->id }}">{{ $ingredient->name }}</label>
+                    </div>
+                @endforeach
+            </div>
+            @error('ingredients')
+                <div class="text-danger small mt-1">{{ $message }}</div>
+            @enderror
+        </div>
+
         <div class="d-flex gap-2">
             <button class="btn btn-primary">Сохранить</button>
             <a href="{{ route('dishes.index') }}" class="btn btn-outline-secondary">Отмена</a>
