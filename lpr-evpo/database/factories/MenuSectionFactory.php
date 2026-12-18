@@ -2,11 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\MenuSection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<MenuSection>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\MenuSection>
  */
 class MenuSectionFactory extends Factory
 {
@@ -17,8 +16,27 @@ class MenuSectionFactory extends Factory
      */
     public function definition(): array
     {
+        $sections = [
+            'Салаты',
+            'Супы',
+            'Горячие блюда',
+            'Холодные закуски',
+            'Горячие закуски',
+            'Паста и ризотто',
+            'Блюда на гриле',
+            'Десерты',
+            'Выпечка',
+            'Гарниры',
+            'Завтраки',
+            'Напитки',
+            'Авторские блюда',
+            'Постное меню',
+            'Детское меню',
+        ];
+
         return [
-            //
+            'name' => fake()->unique()->randomElement($sections),
+            'sort_order' => fake()->numberBetween(1, 20),
         ];
     }
 }
