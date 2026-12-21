@@ -1,0 +1,137 @@
+commit 870a2c1c56746cfa1de87df8751ee9b8962070ef
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:10 +0500
+
+    ЛПР18: тесты каталога
+
+ lpr-evpo/tests/Feature/CatalogTest.php | 98 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+
+commit fd6ed2571e86069b7e3eff637179ea957f394641
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:10 +0500
+
+    ЛПР18 ⭐: задания повышенного уровня
+
+ lpr-evpo/resources/views/catalog/sections.blade.php | 17 +++++++++++++++++
+ lpr-evpo/resources/views/catalog/stats.blade.php    | 21 +++++++++++++++++++++
+ lpr-evpo/resources/views/errors/404.blade.php       | 14 ++++++++++++++
+ 3 files changed, 52 insertions(+)
+
+commit 2981fdf320e0cce9a21c4bc6e777fe58f17392e3
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:10 +0500
+
+    ЛПР18 п.6: POST-форма обратной связи
+
+ lpr-evpo/app/Http/Controllers/PageController.php | 23 +++++++++++++++++++++++
+ lpr-evpo/resources/views/feedback.blade.php      | 12 ++++++++++++
+ lpr-evpo/tests/Feature/ExampleTest.php           |  4 ++--
+ 3 files changed, 37 insertions(+), 2 deletions(-)
+
+commit 1c7f7068483d15f164846de135b767d5a5ffb8e1
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:10 +0500
+
+    ЛПР18 п.5: Blade-шаблоны
+
+ lpr-evpo/resources/views/catalog/index.blade.php | 56 ++++++++++++++++++++++++
+ lpr-evpo/resources/views/catalog/show.blade.php  | 35 +++++++++++++++
+ lpr-evpo/resources/views/layouts/app.blade.php   | 34 ++++++++++++++
+ 3 files changed, 125 insertions(+)
+
+commit 5c9fd20de44c193be2388c1a3135a470cb4ac626
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:10 +0500
+
+    ЛПР18 п.4: контроллер каталога
+
+ .../app/Http/Controllers/CatalogController.php     | 154 +++++++++++++++++++++
+ 1 file changed, 154 insertions(+)
+
+commit 0c2ac5e236eefc2e6202e8fe2c4d9719d7bbedf7
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:10 +0500
+
+    ЛПР18 п.3: маршруты с параметрами
+
+ lpr-evpo/routes/web.php | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+commit 7d6300490d3e99f1cb08457109896d238a72f3bc
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:10 +0500
+
+    ЛПР18 п.2: настройки .env и config/lab.php
+
+ lpr-evpo/.env.example   | 12 +++++++++---
+ lpr-evpo/config/lab.php |  8 ++++++++
+ 2 files changed, 17 insertions(+), 3 deletions(-)
+
+commit c6292bce0d6553b8468fc3de77491a7a0a1e4339
+Author: Evpolov Vlad <itzmeowzer@gmail.com>
+Date:   2026-12-17 09:54:06 +0500
+
+    ЛПР18 п.1: установка Laravel
+
+ .osp/project.ini                                   |    4 +
+ lpr-evpo/.editorconfig                             |   18 +
+ lpr-evpo/.env.example                              |   65 +
+ lpr-evpo/.gitattributes                            |   11 +
+ lpr-evpo/.gitignore                                |   27 +
+ lpr-evpo/.npmrc                                    |    2 +
+ lpr-evpo/AGENTS.md                                 |   47 +
+ lpr-evpo/CLAUDE.md                                 |   47 +
+ lpr-evpo/README.md                                 |   58 +
+ lpr-evpo/app/Http/Controllers/Controller.php       |    8 +
+ lpr-evpo/app/Models/User.php                       |   32 +
+ lpr-evpo/app/Providers/AppServiceProvider.php      |   24 +
+ lpr-evpo/artisan                                   |   18 +
+ lpr-evpo/bootstrap/app.php                         |   21 +
+ lpr-evpo/bootstrap/cache/.gitignore                |    2 +
+ lpr-evpo/bootstrap/providers.php                   |    7 +
+ lpr-evpo/composer.json                             |   86 +
+ lpr-evpo/composer.lock                             | 8473 ++++++++++++++++++++
+ lpr-evpo/config/app.php                            |  126 +
+ lpr-evpo/config/auth.php                           |  117 +
+ lpr-evpo/config/cache.php                          |  136 +
+ lpr-evpo/config/database.php                       |  184 +
+ lpr-evpo/config/filesystems.php                    |   80 +
+ lpr-evpo/config/logging.php                        |  140 +
+ lpr-evpo/config/mail.php                           |  118 +
+ lpr-evpo/config/queue.php                          |  129 +
+ lpr-evpo/config/services.php                       |   38 +
+ lpr-evpo/config/session.php                        |  233 +
+ lpr-evpo/database/.gitignore                       |    1 +
+ lpr-evpo/database/factories/UserFactory.php        |   45 +
+ .../0001_01_01_000000_create_users_table.php       |   49 +
+ .../0001_01_01_000001_create_cache_table.php       |   35 +
+ .../0001_01_01_000002_create_jobs_table.php        |   59 +
+ lpr-evpo/database/seeders/DatabaseSeeder.php       |   25 +
+ lpr-evpo/package.json                              |   19 +
+ lpr-evpo/phpunit.xml                               |   36 +
+ lpr-evpo/public/.htaccess                          |   25 +
+ lpr-evpo/public/favicon.ico                        |    0
+ lpr-evpo/public/index.php                          |   20 +
+ lpr-evpo/public/robots.txt                         |    2 +
+ lpr-evpo/resources/css/app.css                     |    9 +
+ lpr-evpo/resources/js/app.js                       |    1 +
+ lpr-evpo/resources/views/welcome.blade.php         |  223 +
+ lpr-evpo/routes/console.php                        |    8 +
+ lpr-evpo/routes/web.php                            |    7 +
+ lpr-evpo/storage/app/.gitignore                    |    4 +
+ lpr-evpo/storage/app/private/.gitignore            |    2 +
+ lpr-evpo/storage/app/public/.gitignore             |    2 +
+ lpr-evpo/storage/framework/.gitignore              |   10 +
+ lpr-evpo/storage/framework/cache/.gitignore        |    4 +
+ lpr-evpo/storage/framework/cache/data/.gitignore   |    2 +
+ lpr-evpo/storage/framework/cache/locks/.gitignore  |    2 +
+ lpr-evpo/storage/framework/sessions/.gitignore     |    2 +
+ lpr-evpo/storage/framework/testing/.gitignore      |    2 +
+ lpr-evpo/storage/framework/views/.gitignore        |    2 +
+ lpr-evpo/storage/logs/.gitignore                   |    2 +
+ lpr-evpo/tests/Feature/ExampleTest.php             |   19 +
+ lpr-evpo/tests/TestCase.php                        |   10 +
+ lpr-evpo/tests/Unit/ExampleTest.php                |   16 +
+ lpr-evpo/vite.config.js                            |   24 +
+ 60 files changed, 10918 insertions(+)

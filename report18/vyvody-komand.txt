@@ -1,0 +1,133 @@
+============================================================
+ЛПР № 18 — выводы команд для отчёта
+Вариант V = 9: Ресторан (MenuSection, Dish, Ingredient)
+============================================================
+
+> php -v
+PHP 8.4.19 (cli) (built: Mar 13 2026 20:48:26) (NTS Visual C++ 2022 x64)
+Copyright (c) The PHP Group
+Zend Engine v4.4.19, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.19, Copyright (c), by Zend Technologies
+
+------------------------------------------------------------
+> php artisan about
+------------------------------------------------------------
+Environment ..
+ Application Name .. LPR evpolov
+ Laravel Version .. 13.48.0
+ PHP Version .. 8.4.19
+ Composer Version .. -
+ Environment .. local
+ Debug Mode .. ENABLED
+ URL .. 127.0.0.1:8109
+ Maintenance Mode .. OFF
+ Timezone .. UTC
+ Locale .. ru
+
+ Cache ..
+ Config .. NOT CACHED
+ Events .. NOT CACHED
+ Routes .. NOT CACHED
+ Views .. CACHED
+
+ Drivers ..
+ Broadcasting .. log
+ Cache .. database
+ Database .. sqlite
+ Logs .. stack / single
+ Mail .. log
+ Queue .. database
+ Session .. database
+
+ Storage ..
+ C:\OSPanel\home\kife-lpr18\lpr-evpo\public\storage .. NOT LINKED
+
+------------------------------------------------------------
+> php artisan route:list
+------------------------------------------------------------
+ GET|HEAD / .. routes/web.php:7
+ GET|HEAD catalog .. catalog.index › CatalogController@index
+ GET|HEAD catalog/code/{code} .. catalog.code › CatalogController@byCode
+ GET|HEAD catalog/section/{section?} .. catalog.section › CatalogController@bySection
+ GET|HEAD catalog/stats .. catalog.stats › CatalogController@stats
+ GET|HEAD catalog/{id} .. catalog.show › CatalogController@show
+ GET|HEAD feedback .. feedback.form › PageController@feedbackForm
+ POST feedback .. feedback.send › PageController@feedbackSend
+ GET|HEAD hello/{name?} .. hello › routes/web.php:21
+ GET|HEAD storage/{path} storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvid…
+ PUT storage/{path} storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServic…
+ GET|HEAD up .. Illuminate\Foundation › HealthCheck
+
+ Showing [12] routes
+
+------------------------------------------------------------
+> php artisan tinker --execute="echo config('lab.code');"
+------------------------------------------------------------
+LPR18-POPOV
+
+------------------------------------------------------------
+> php artisan test
+------------------------------------------------------------
+{"tool":"phpunit","result":"passed","tests":12,"passed":12,"assertions":40,"duration_ms":134}
+
+------------------------------------------------------------
+Проверка HTTP-запросов (http://127.0.0.1:8109)
+------------------------------------------------------------
+/hello -> 200 (Привет, гость!)
+/hello/Vladislav -> 200 (Привет, Vladislav!)
+/hello/Владислав -> 200 (Привет, Владислав!)  [после where('name', '[\p{L}]+')]
+/catalog -> 200
+/catalog?q=Цезарь -> 200 (одна строка: Цезарь с курицей)
+/catalog/5 -> 200 (Паста карбонара)
+/catalog/6 -> 404 (своя страница 404)
+/catalog/abc -> 404
+/catalog/code/SOU-201 -> 200 (Борщ с говядиной)
+/catalog/code/sou-201 -> 404
+/catalog/section -> 200 (список разделов меню)
+/catalog/section/Салаты -> 200 (фильтр по разделу)
+/catalog/stats -> 200
+/feedback (GET) -> 200
+/feedback (POST без CSRF-токена) -> 419
+
+------------------------------------------------------------
+Наблюдение 4: отправка формы (Network)
+------------------------------------------------------------
+Скрытое поле из исходного кода формы:
+<input type="hidden" name="_token" value="..." autocomplete="off">
+
+Запросы:
+GET  /feedback -> 200
+POST /feedback -> 302 (Location: http://127.0.0.1:8109/feedback)
+GET  /feedback -> 200
+
+Текст сообщения: <b>жирный</b>
+Выведено на странице: Спасибо, Евполов Владислав! Сообщение получено: <b>жирный</b>
+HTML-исходник: ... Сообщение получено: &lt;b&gt;жирный&lt;/b&gt;
+
+------------------------------------------------------------
+Журнал ошибок: реальные выводы команд
+------------------------------------------------------------
+1) Запуск на PHP 8.3:
+C:\OSPanel\home\kife-lpr18\lpr-evpo> C:\OSPanel\modules\PHP-8.3\php.exe artisan about
+Fatal error: Uncaught RuntimeException: Composer detected issues in your platform:
+Your Composer dependencies require a PHP version ">= 8.4.1". You are running 8.3.30.
+in C:\OSPanel\home\kife-lpr18\lpr-evpo\vendor\composer\platform_check.php:22
+
+2) Запуск artisan из корня репозитория:
+C:\OSPanel\home\kife-lpr18> C:\OSPanel\modules\PHP-8.4\php.exe artisan about
+Could not open input file: artisan
+
+------------------------------------------------------------
+Git
+------------------------------------------------------------
+> git log --oneline --decorate
+870a2c1 (HEAD -> master) ЛПР18: тесты каталога
+fd6ed25 ЛПР18 ⭐: задания повышенного уровня
+2981fdf ЛПР18 п.6: POST-форма обратной связи
+1c7f706 ЛПР18 п.5: Blade-шаблоны
+5c9fd20 ЛПР18 п.4: контроллер каталога
+0c2ac5e ЛПР18 п.3: маршруты с параметрами
+7d63004 ЛПР18 п.2: настройки .env и config/lab.php
+c6292bc ЛПР18 п.1: установка Laravel
+
+Полный вывод git log --date=iso --stat — в файле git-log-lpr18.txt.

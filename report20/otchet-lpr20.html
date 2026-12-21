@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ЛПР № 20 — Отчёт (Material 3 Expressive)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 19mm 14mm;
+    background: #FFFBF8;
+    @bottom-left {
+      content: "ЛПР № 20 · Евполов Владислав · П-24-67б";
+      font-family: "Google Sans Text", "Google Sans", "Segoe UI", sans-serif;
+      font-size: 8.5pt;
+      color: #8F7264;
+      vertical-align: middle;
+    }
+    @bottom-right {
+      content: counter(page);
+      font-family: "Google Sans Text", "Google Sans", "Segoe UI", sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #2D1508;
+      background: #FFDCC8;
+      width: 11mm;
+      height: 6.2mm;
+      line-height: 6.2mm;
+      text-align: center;
+      border-radius: 999px;
+      margin: 5.5mm 0 6.5mm auto;
+      padding: 0;
+    }
+  }
+
+  @page :first {
+    size: A4;
+    margin: 0;
+    background: #FFE3D1;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFBF8;
+    color: #2D1508;
+    font-family: "Google Sans Text", "Google Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.52;
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 296mm;
+    background: #FFE3D1;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .shape-squircle {
+    position: absolute;
+    top: 26mm;
+    left: 17mm;
+    width: 44mm;
+    height: 44mm;
+    background: #FFFBF8;
+    border-radius: 13mm;
+    transform: rotate(-14deg);
+  }
+
+  .shape-circle {
+    position: absolute;
+    top: -16mm;
+    right: -18mm;
+    width: 114mm;
+    height: 114mm;
+    background: #FFB68E;
+    border-radius: 50%;
+  }
+
+  .shape-pill {
+    position: absolute;
+    top: 44mm;
+    right: 25mm;
+    width: 56mm;
+    height: 100mm;
+    background: #8B4726;
+    border-radius: 28mm;
+    transform: rotate(35deg);
+  }
+
+  .cover-content {
+    position: absolute;
+    left: 16mm;
+    right: 16mm;
+    top: 142mm;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: #8B4726;
+    color: #FFFBF8;
+    font-size: 10.5pt;
+    font-weight: 600;
+    padding: 2.6mm 6.2mm;
+    border-radius: 999px;
+    margin-bottom: 7mm;
+    letter-spacing: 0.01em;
+  }
+
+  .cover-title {
+    margin: 0 0 5.5mm 0;
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-size: 36pt;
+    font-weight: 700;
+    line-height: 1.08;
+    color: #2D1508;
+    letter-spacing: -0.02em;
+  }
+
+  .cover-subtitle {
+    margin: 0 0 3.5mm 0;
+    font-size: 14pt;
+    font-weight: 500;
+    color: #3E2010;
+  }
+
+  .cover-variant {
+    margin: 0;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #5C321C;
+  }
+
+  .cover-card {
+    position: absolute;
+    left: 12mm;
+    right: 12mm;
+    bottom: 14mm;
+    background: #FFFBF8;
+    border-radius: 9mm;
+    padding: 7.5mm 9.5mm;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr 1fr;
+    gap: 6mm;
+  }
+
+  .cover-card-label {
+    font-size: 8.5pt;
+    font-weight: 500;
+    color: #8F7264;
+    margin-bottom: 1.5mm;
+  }
+
+  .cover-card-value {
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #2D1508;
+    line-height: 1.28;
+  }
+
+  /* ===== CONTENT ===== */
+  .content {
+    width: 100%;
+  }
+
+  .m3-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFE0CE;
+    border-radius: 18px;
+    padding: 9px 16px;
+    margin: 22px 0 14px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .content > .m3-section-header:first-child {
+    margin-top: 0;
+  }
+
+  .m3-section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    background: #8B4726;
+    color: #FFFBF8;
+    border-radius: 11px;
+    font-size: 12pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .m3-section-title {
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-size: 14pt;
+    font-weight: 700;
+    color: #2D1508;
+    line-height: 1.22;
+  }
+
+  h3 {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #8B4726;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .m3-file-pill {
+    display: block;
+    width: fit-content;
+    background: #FBECE3;
+    color: #8B4726;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 9.5pt;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin: 14px 0 6px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 9px 0;
+  }
+
+  ul, ol {
+    margin: 4px 0 12px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 5px;
+  }
+
+  li::marker {
+    color: #8B4726;
+    font-weight: 700;
+  }
+
+  /* ===== TABLES ===== */
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    margin: 8px 0 14px 0;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #8B4726;
+    color: #FFFBF8;
+    font-weight: 700;
+    font-size: 9.2pt;
+    text-align: left;
+    padding: 8px 11px;
+  }
+
+  th:first-child {
+    border-radius: 12px 0 0 12px;
+  }
+
+  th:last-child {
+    border-radius: 0 12px 12px 0;
+  }
+
+  td {
+    background: #FBECE3;
+    color: #2D1508;
+    font-size: 9pt;
+    padding: 7px 11px;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: #F6E2D6;
+  }
+
+  td:first-child {
+    border-radius: 10px 0 0 10px;
+    font-weight: 500;
+  }
+
+  td:last-child {
+    border-radius: 0 10px 10px 0;
+  }
+
+  /* ===== CODE ===== */
+  code {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-variant-ligatures: none;
+    font-size: 8.6pt;
+    background: #F6E2D6;
+    color: #7A3717;
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+
+  pre {
+    background: #FBECE3;
+    border-radius: 16px;
+    padding: 12px 15px;
+    margin: 6px 0 14px 0;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-variant-ligatures: none;
+    font-size: 7.9pt;
+    line-height: 1.44;
+    color: #2D1508;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+    border-radius: 0;
+  }
+
+  /* ===== SCREENSHOTS ===== */
+  .m3-shot {
+    background: #FBECE3;
+    border-radius: 18px;
+    padding: 10px 10px 8px 10px;
+    margin: 10px 0 14px 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .m3-shot img {
+    max-width: 100%;
+    max-height: 102mm;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 11px;
+    display: block;
+    border: 1px solid rgba(139, 71, 38, 0.14);
+  }
+
+  .m3-shot figcaption {
+    margin-top: 8px;
+    font-size: 9pt;
+    font-weight: 700;
+    color: #8B4726;
+  }
+
+  @media screen {
+    body {
+      background: #F3E5DC;
+      padding: 20px 0;
+    }
+    .cover {
+      margin: 0 auto 24px auto;
+      box-shadow: 0 12px 36px rgba(45, 21, 8, 0.12);
+    }
+    .content {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: #FFFBF8;
+      padding: 18mm 14mm;
+      box-shadow: 0 12px 36px rgba(45, 21, 8, 0.12);
+    }
+  }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <div class="shape-squircle"></div>
+    <div class="shape-circle"></div>
+    <div class="shape-pill"></div>
+
+    <div class="cover-content">
+      <div class="cover-badge">Отчёт · Web-программирование</div>
+      <h1 class="cover-title">Лабораторно-<br>практическая<br>работа № 20</h1>
+      <p class="cover-subtitle">Разработка REST API сервера на Laravel</p>
+      <p class="cover-variant">Вариант 9 · Ресторан · Формат C · Код D3-VUMO</p>
+    </div>
+
+    <div class="cover-card">
+      <div>
+        <div class="cover-card-label">Выполнил</div>
+        <div class="cover-card-value">Евполов Владислав</div>
+      </div>
+      <div>
+        <div class="cover-card-label">Группа</div>
+        <div class="cover-card-value">П-24-67б</div>
+      </div>
+      <div>
+        <div class="cover-card-label">Дисциплина</div>
+        <div class="cover-card-value">Web-<br>программирование</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="m3-section-header"><span class="m3-section-num">1</span><span class="m3-section-title">Карточка персональных параметров и лист КТ</span></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Параметр</th>
+          <th>Значение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ФИО</td><td>Евполов Владислав</td></tr>
+        <tr><td>Группа</td><td>П-24-67б</td></tr>
+        <tr><td>N</td><td>9</td></tr>
+        <tr><td>V = ((N − 1) mod 30) + 1</td><td>9 — Ресторан (<code>MenuSection</code> → <code>Dish</code>, M:N <code>Ingredient</code>)</td></tr>
+        <tr><td>SLUG</td><td><code>evpolov</code></td></tr>
+        <tr><td>PORT = 8100 + N</td><td><code>8109</code></td></tr>
+        <tr><td>ITEMS = 5 + (N mod 3)</td><td>5</td></tr>
+        <tr><td>CODE_L = 2 + (N mod 2)</td><td>3</td></tr>
+        <tr><td>CODE_D = 2 + (N mod 4)</td><td>3</td></tr>
+        <tr><td>DB = lpr_ + SLUG</td><td><code>lpr_evpolov</code></td></tr>
+        <tr><td>PER_PAGE = 3 + (N mod 4)</td><td>4</td></tr>
+        <tr><td>MIN_LEN = 2 + (N mod 3)</td><td>2</td></tr>
+        <tr><td>STR_LEN = 100 + 3·N</td><td>127</td></tr>
+        <tr><td>SEED = 12 + N</td><td>21</td></tr>
+        <tr><td>PARENTS = 3 + (N mod 3)</td><td>3</td></tr>
+        <tr><td>ON_DELETE (N нечётный)</td><td><code>cascade</code></td></tr>
+        <tr><td>SORT (N нечётный)</td><td>по основному строковому полю А→Я (<code>name</code> <code>asc</code>)</td></tr>
+        <tr><td>FORMAT = N mod 3</td><td><code>0 → C</code> (<code>snake_case</code>, bool <code>"yes"/"no"</code>, <code>payload</code>, <code>page</code>, <code>invalid</code>, <code>timestamp</code>, <code>sign</code>)</td></tr>
+        <tr><td>STAT = N mod 4</td><td><code>1 → max</code> (по полю <code>price</code>)</td></tr>
+        <tr><td>Код занятия</td><td><code>D3-VUMO</code></td></tr>
+        <tr><td>Базовый URL API</td><td><code>http://127.0.0.1:8109/api</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Лист контрольных точек</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>КТ</th>
+          <th>Что показано</th>
+          <th>Дата</th>
+          <th>Подпись преподавателя</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>20.1</td>
+          <td>Прогон коллекции запросов в Bruno/Postman; ответы 200/201/204/401/404/405/422 в формате <strong>C</strong> (<code>sign: "evpolov/D3-VUMO"</code>), задания ⭐ (статистика <code>max(price)</code>, журнал <code>api_logs</code>, аутентификация Sanctum), <code>git-log-lpr20.txt</code></td>
+          <td>21.12.2026</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Особенности формата C (<code>9 mod 3 = 0</code>):</strong> ключи записей в <code>snake_case</code>, логические значения — строками <code>"yes"</code> / <code>"no"</code>, успешный ответ содержит <code>code</code>, <code>payload</code>, <code>timestamp</code> (ISO 8601), <code>sign</code> (<code>"evpolov/D3-VUMO"</code>) и блок <code>page</code> для списков; ошибки возвращают <code>payload: null</code> и <code>error</code>, а ключ <code>invalid</code> добавляется <strong>только для кода 422</strong>.</p>
+
+    <div class="m3-section-header"><span class="m3-section-num">2</span><span class="m3-section-title">Наблюдения 1–3</span></div>
+
+    <h3>Наблюдение 1. Подключение API и проверка <code>GET /api/ping</code></h3>
+    <p>Выполнен запрос <code>GET {{base_url}}/ping</code> (<code>http://127.0.0.1:8109/api/ping</code>) в клиенте Bruno: получен ответ <code>200 OK</code> за <code>73 ms</code> (<code>92 B</code>) с телом <code>{"message":"pong","time":"2026-12-21T05:41:51+00:00","student":"evpolov","lesson":"D3-VUMO"}</code>.</p>
+    <p><strong>Заголовок ответа <code>Content-Type</code>:</strong> <code>application/json</code> (а также заголовок <code>X-Student: evpolov</code>, добавляемый middleware <code>LogApiRequest</code>).</p>
+
+    <figure class="m3-shot">
+      <img src="screenshots/00-ping.png" alt="Наблюдение 1: GET /api/ping в Bruno">
+      <figcaption>Рис. 1. Наблюдение 1 — ответ GET /api/ping в Bruno (200 OK, 73 ms, 92 B)</figcaption>
+    </figure>
+
+    <h3>Наблюдение 2. Прогон коллекции и повторный запуск</h3>
+    <p>Коллекция <code>LPR20 Евполов</code> включает 13 запросов (базовые 8 сценариев CRUD и ошибок + <code>ping</code>, <code>login</code>, <code>dishes-stats</code>, <code>401 без токена</code>, <code>405 без id</code>). Параллельно выполнены автоматические Feature-тесты <code>php artisan test --filter=DishApiTest</code>: <strong>5 тестов, 71 assertion, 208 ms — все пройдены</strong>.</p>
+    <ul>
+      <li><strong>Повторный запуск всей коллекции подряд:</strong> при выбранном окружении <code>LPR20 evpolov</code> все тесты проходят повторно без ошибок, так как шаг <code>08 DELETE /api/dishes/{{item_id}}</code> удаляет созданное на шаге <code>03</code> блюдо, освобождая уникальное имя.</li>
+      <li><strong>Если шаг <code>08 DELETE</code> пропустить:</strong> при повторном запуске упадёт шаг <code>03 POST Создать блюдо</code> с кодом <code>422 Unprocessable Entity</code>, потому что сработает правило уникальности <code>Rule::unique('dishes')-&gt;where('menu_section_id', ...)</code> («В этом разделе меню уже есть блюдо с таким названием»).</li>
+      <li><strong>Если не выбрано окружение (<code>No Environment</code>):</strong> изменяющие запросы без переданного Bearer-токена возвращают <code>401 Unauthorized</code> (см. рис. 2).</li>
+    </ul>
+
+    <h3>Наблюдение 3. PUT vs PATCH, PATCH без id и битый JSON</h3>
+    <ol>
+      <li><strong>Почему <code>PUT</code> (одно поле) вернул <code>422</code>, а <code>PATCH</code> (одно поле) — <code>200</code>?</strong><br>
+        В <code>DishApiRequest::rules()</code> задано: <code>$required = $this-&gt;isMethod('PATCH') ? 'sometimes' : 'required';</code>. Для <code>PATCH</code> (частичное обновление) проверяются только присланные поля — обновление <code>price: 620</code> у блюда <code>id = 3</code> вернуло <code>200 OK</code> (рис. 8). Для <code>PUT</code> (полная замена ресурса) все обязательные поля остаются <code>required</code>, поэтому отсутствие <code>menu_section_id</code>, <code>name</code>, <code>weight_g</code>, <code>calories</code> привело к <code>422 Unprocessable Entity</code> с ключом <code>invalid</code> (рис. 9).</li>
+      <li><strong>Что вернёт <code>PATCH {{base_url}}/dishes</code> (без <code>id</code>) и почему?</strong><br>
+        Ответ <code>405 Method Not Allowed</code> (рис. 14): <code>{"code":405,"payload":null,"error":"Метод не поддерживается для этого адреса","timestamp":"...","sign":"evpolov/D3-VUMO"}</code>. Адрес <code>/api/dishes</code> существует (для <code>GET</code> и <code>POST</code>), но <code>PATCH</code> определён только для <code>/api/dishes/{dish}</code>; Laravel выбрасывает <code>MethodNotAllowedHttpException</code>, а обработчик в <code>bootstrap/app.php</code> возвращает формат <strong>C</strong>.</li>
+      <li><strong>Что вернёт <code>POST /api/dishes</code> с битым JSON <code>{"name":</code> и почему не <code>400</code>?</strong><br>
+        Возвращается <code>422 Unprocessable Entity</code> (с ключом <code>invalid</code> по всем обязательным полям). При декодировании некорректного JSON Laravel вызывает <code>json_decode()</code> без исключения, получает <code>null</code> и пустой набор входных данных <code>[]</code>; далее срабатывает валидация <code>DishApiRequest</code> и выбрасывается <code>ValidationException</code> (422).</li>
+    </ol>
+
+    <div class="m3-section-header"><span class="m3-section-num">3</span><span class="m3-section-title">Журнал ошибок</span></div>
+
+    <h3>Ошибка 1. <code>401 Unauthorized</code> при отправке <code>POST /api/dishes</code> в Bruno</h3>
+    <ul>
+      <li><strong>Симптом:</strong> запрос <code>03 POST Создать блюдо</code> вернул <code>401 Unauthorized</code> (<code>70 ms</code>, <code>151 B</code>) с телом <code>{"code":401,"payload":null,"error":"Требуется аутентификация","timestamp":"2026-12-21T05:42:11+00:00","sign":"evpolov/D3-VUMO"}</code>.</li>
+      <li><strong>Причина:</strong> в правом верхнем углу Bruno оставалось <code>No Environment</code>, из-за чего переменная <code>{{token}}</code> не подставилась в заголовок <code>Authorization: Bearer</code>, а изменяющие маршруты защищены <code>auth:sanctum</code>.</li>
+      <li><strong>Исправление:</strong> передан актуальный Bearer-токен из ответа <code>POST /api/login</code> через переменные окружения / вкладку <code>Vars</code>, после чего защищённые запросы начали проходить аутентификацию.</li>
+    </ul>
+
+    <figure class="m3-shot">
+      <img src="screenshots/03-post-create-dish-401.png" alt="Ошибка 1: 401 Unauthorized в Bruno">
+      <figcaption>Рис. 2. Ошибка 1 — POST /api/dishes при No Environment вернул 401 Unauthorized в формате C</figcaption>
+    </figure>
+
+    <h3>Ошибка 2. <code>Could not open input file: vendor/phpunit/phpunit/phpunit</code></h3>
+    <ul>
+      <li><strong>Симптом:</strong> запуск <code>php lpr-evpo\artisan test --filter=DishApiTest</code> из корня <code>C:\OSPanel\home\kife-lpr20</code> завершился с кодом 1.</li>
+      <li><strong>Причина:</strong> команда <code>artisan test</code> обращается к <code>vendor/phpunit/phpunit/phpunit</code> относительно текущей рабочей директории терминала, а Laravel-приложение находится в подкаталоге <code>lpr-evpo/</code>.</li>
+      <li><strong>Исправление:</strong> выполнен переход <code>cd lpr-evpo</code> перед запуском <code>php artisan test --filter=DishApiTest</code> — все 5 тестов (71 assertion) успешно пройдены за 208 мс.</li>
+    </ul>
+
+    <h3>Ошибка 3. <code>422 Unprocessable Entity</code> при неполных данных (<code>POST {}</code> и <code>PUT</code> с одним полем)</h3>
+    <ul>
+      <li><strong>Симптом:</strong> при отправке пустого JSON <code>{}</code> на <code>POST /api/dishes</code> (рис. 6) и одного поля на <code>PUT /api/dishes/5</code> (рис. 9) сервер вернул <code>422</code> с детализацией полей в ключе <code>invalid</code>.</li>
+      <li><strong>Причина:</strong> сработала серверная валидация <code>DishApiRequest</code> — для <code>POST</code> и <code>PUT</code> поля <code>menu_section_id</code>, <code>name</code>, <code>weight_g</code>, <code>calories</code>, <code>price</code> обязательны.</li>
+      <li><strong>Исправление:</strong> для частичного обновления используется <code>PATCH</code> (рис. 8), а для создания (рис. 5) и полной замены передаётся полный набор обязательных полей.</li>
+    </ul>
+
+    <div class="m3-section-header"><span class="m3-section-num">4</span><span class="m3-section-title">Таблица эндпоинтов REST API</span></div>
+
+    <p>Базовый URL: <code>http://127.0.0.1:8109/api</code>. Все ответы возвращают <code>Content-Type: application/json</code> и <code>X-Student: evpolov</code>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Метод</th>
+          <th>Адрес</th>
+          <th>Параметры / пример тела</th>
+          <th>Коды ответа</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>GET</code></td>
+          <td><code>/api/ping</code></td>
+          <td>—</td>
+          <td><code>200</code></td>
+        </tr>
+        <tr>
+          <td><code>POST</code></td>
+          <td><code>/api/login</code></td>
+          <td><code>{"email":"evpolov@example.com","password":"password123"}</code></td>
+          <td><code>200</code>, <code>401</code>, <code>422</code></td>
+        </tr>
+        <tr>
+          <td><code>GET</code></td>
+          <td><code>/api/dishes</code></td>
+          <td><code>?q=&amp;menu_section_id=&amp;sort=-price&amp;per_page=4&amp;page=1</code></td>
+          <td><code>200</code>, <code>422</code></td>
+        </tr>
+        <tr>
+          <td><code>GET</code></td>
+          <td><code>/api/dishes/{dish}</code></td>
+          <td>параметр пути <code>{dish}</code> (id блюда)</td>
+          <td><code>200</code>, <code>404</code></td>
+        </tr>
+        <tr>
+          <td><code>POST</code></td>
+          <td><code>/api/dishes</code><br><small>Bearer (Sanctum)</small></td>
+          <td><code>{"menu_section_id":1,"name":"Ризотто с белыми грибами","weight_g":320,"price":580,"calories":490,"is_vegan":"yes"}</code></td>
+          <td><code>201</code> (+ <code>Location</code>), <code>401</code>, <code>422</code></td>
+        </tr>
+        <tr>
+          <td><code>PUT</code></td>
+          <td><code>/api/dishes/{dish}</code><br><small>Bearer (Sanctum)</small></td>
+          <td><code>{dish}</code> + полное JSON-тело всех обязательных полей</td>
+          <td><code>200</code>, <code>401</code>, <code>404</code>, <code>422</code></td>
+        </tr>
+        <tr>
+          <td><code>PATCH</code></td>
+          <td><code>/api/dishes/{dish}</code><br><small>Bearer (Sanctum)</small></td>
+          <td><code>{dish}</code> + частичное тело, напр. <code>{"price":620}</code></td>
+          <td><code>200</code>, <code>401</code>, <code>404</code>, <code>422</code></td>
+        </tr>
+        <tr>
+          <td><code>DELETE</code></td>
+          <td><code>/api/dishes/{dish}</code><br><small>Bearer (Sanctum)</small></td>
+          <td>параметр пути <code>{dish}</code></td>
+          <td><code>204</code> (пустое тело), <code>401</code>, <code>404</code></td>
+        </tr>
+        <tr>
+          <td><code>GET</code></td>
+          <td><code>/api/dishes-stats</code></td>
+          <td>— (⭐ агрегат <code>STAT = max</code> по <code>price</code> всего и по разделам)</td>
+          <td><code>200</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="m3-file-pill">php artisan route:list --path=api</div>
+    <pre><code>  GET|HEAD   api/dishes ............ api.dishes.index › Api\DishController@index
+  POST       api/dishes ............ api.dishes.store › Api\DishController@store
+  GET|HEAD   api/dishes-stats ...... api.dishes.stats › Api\DishController@stats
+  GET|HEAD   api/dishes/{dish} ..... api.dishes.show › Api\DishController@show
+  PUT|PATCH  api/dishes/{dish} ..... api.dishes.update › Api\DishController@update
+  DELETE     api/dishes/{dish} ..... api.dishes.destroy › Api\DishController@destroy
+  POST       api/login ............. api.login › Api\AuthController@login
+  GET|HEAD   api/ping .............. routes/api.php:7</code></pre>
+
+    <div class="m3-section-header"><span class="m3-section-num">5</span><span class="m3-section-title">Листинги исходного кода</span></div>
+
+    <div class="m3-file-pill">lpr-evpo/routes/api.php</div>
+    <pre><code>&lt;?php
+
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DishController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/ping', fn () =&gt; response()-&gt;json([
+    'message' =&gt; 'pong',
+    'time' =&gt; now()-&gt;toIso8601String(),
+    'student' =&gt; config('lab.slug'),
+    'lesson' =&gt; config('lab.code'),
+]));
+
+Route::post('/login', [AuthController::class, 'login'])-&gt;name('api.login');
+
+Route::name('api.')-&gt;group(function () {
+    Route::get('/dishes-stats', [DishController::class, 'stats'])-&gt;name('dishes.stats');
+    Route::apiResource('dishes', DishController::class)-&gt;only(['index', 'show']);
+
+    Route::middleware('auth:sanctum')-&gt;group(function () {
+        Route::apiResource('dishes', DishController::class)-&gt;only(['store', 'update', 'destroy']);
+    });
+});</code></pre>
+
+    <div class="m3-file-pill">lpr-evpo/bootstrap/app.php</div>
+    <pre><code>&lt;?php
+
+use App\Http\Middleware\LogApiRequest;
+use App\Support\ApiFormat;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
+
+return Application::configure(basePath: dirname(__DIR__))
+    -&gt;withRouting(
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    -&gt;withMiddleware(function (Middleware $middleware): void {
+        $middleware-&gt;api(prepend: [
+            LogApiRequest::class,
+        ]);
+    })
+    -&gt;withExceptions(function (Exceptions $exceptions): void {
+        $exceptions-&gt;shouldRenderJsonWhen(
+            fn (Request $request) =&gt; $request-&gt;is('api/*') || $request-&gt;expectsJson(),
+        );
+
+        $exceptions-&gt;render(function (AuthenticationException $e, Request $request) {
+            if ($request-&gt;is('api/*')) {
+                return ApiFormat::error('Требуется аутентификация', 401);
+            }
+        });
+
+        $exceptions-&gt;render(function (ValidationException $e, Request $request) {
+            if ($request-&gt;is('api/*')) {
+                return ApiFormat::error('Ошибка валидации данных', 422, $e-&gt;errors());
+            }
+        });
+
+        $exceptions-&gt;render(function (HttpException $e, Request $request) {
+            if ($request-&gt;is('api/*')) {
+                $message = match ($e-&gt;getStatusCode()) {
+                    404 =&gt; 'Ресурс не найден',
+                    405 =&gt; 'Метод не поддерживается для этого адреса',
+                    default =&gt; $e-&gt;getMessage() ?: 'Ошибка HTTP',
+                };
+
+                return ApiFormat::error($message, $e-&gt;getStatusCode());
+            }
+        });
+    })-&gt;create();</code></pre>
+
+    <div class="m3-file-pill">lpr-evpo/app/Support/ApiFormat.php</div>
+    <pre><code>&lt;?php
+
+namespace App\Support;
+
+use Illuminate\Http\JsonResponse;
+
+class ApiFormat
+{
+    public static function success(mixed $data, int $status = 200, array $extra = []): JsonResponse
+    {
+        $body = array_merge([
+            'code' =&gt; $status,
+            'payload' =&gt; $data,
+            'timestamp' =&gt; now()-&gt;toIso8601String(),
+            'sign' =&gt; config('lab.slug').'/'.config('lab.code'),
+        ], $extra);
+
+        return response()-&gt;json($body, $status, [], JSON_UNESCAPED_UNICODE);
+    }
+
+    public static function error(string $message, int $status, array $invalid = []): JsonResponse
+    {
+        $body = [
+            'code' =&gt; $status,
+            'payload' =&gt; null,
+            'error' =&gt; $message,
+        ];
+
+        if ($status === 422 &amp;&amp; $invalid) {
+            $body['invalid'] = $invalid;
+        }
+
+        $body['timestamp'] = now()-&gt;toIso8601String();
+        $body['sign'] = config('lab.slug').'/'.config('lab.code');
+
+        return response()-&gt;json($body, $status, [], JSON_UNESCAPED_UNICODE);
+    }
+}</code></pre>
+
+    <div class="m3-file-pill">lpr-evpo/app/Http/Resources/DishResource.php</div>
+    <pre><code>&lt;?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class DishResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' =&gt; (int) $this-&gt;id,
+            'name' =&gt; $this-&gt;name,
+            'description' =&gt; $this-&gt;description,
+            'weight_g' =&gt; (int) $this-&gt;weight_g,
+            'price' =&gt; (float) $this-&gt;price,
+            'calories' =&gt; (int) $this-&gt;calories,
+            'is_vegan' =&gt; $this-&gt;is_vegan ? 'yes' : 'no',
+            'menu_section' =&gt; [
+                'id' =&gt; (int) $this-&gt;menu_section_id,
+                'name' =&gt; $this-&gt;whenLoaded('menuSection', fn () =&gt; $this-&gt;menuSection-&gt;name),
+                'sort_order' =&gt; $this-&gt;whenLoaded('menuSection', fn () =&gt; (int) $this-&gt;menuSection-&gt;sort_order),
+            ],
+            'created_at' =&gt; $this-&gt;created_at?-&gt;toIso8601String(),
+            'updated_at' =&gt; $this-&gt;updated_at?-&gt;toIso8601String(),
+        ];
+    }
+}</code></pre>
+
+    <div class="m3-file-pill">lpr-evpo/app/Http/Controllers/Api/DishController.php</div>
+    <pre><code>&lt;?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\DishApiRequest;
+use App\Http\Resources\DishResource;
+use App\Models\Dish;
+use App\Models\MenuSection;
+use App\Support\ApiFormat;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+class DishController extends Controller
+{
+    public function index(Request $request): JsonResponse
+    {
+        $request-&gt;validate([
+            'sort' =&gt; ['sometimes', 'in:name,-name,price,-price,weight_g,-weight_g,calories,-calories'],
+            'per_page' =&gt; ['sometimes', 'integer', 'between:1,50'],
+            'menu_section_id' =&gt; ['sometimes', 'integer', 'exists:menu_sections,id'],
+        ]);
+
+        $query = Dish::with('menuSection');
+
+        if ($request-&gt;filled('q')) {
+            $query-&gt;where('name', 'like', '%'.$request-&gt;query('q').'%');
+        }
+
+        if ($request-&gt;filled('menu_section_id')) {
+            $query-&gt;where('menu_section_id', $request-&gt;integer('menu_section_id'));
+        }
+
+        $sort = $request-&gt;query('sort');
+        $sort
+            ? $query-&gt;orderBy(ltrim($sort, '-'), str_starts_with($sort, '-') ? 'desc' : 'asc')
+            : $query-&gt;orderBy('name', 'asc'); // SORT по умолчанию для N = 9: по name А→Я
+
+        $dishes = $query-&gt;paginate($request-&gt;integer('per_page', 4)); // PER_PAGE = 4
+
+        return ApiFormat::success(DishResource::collection($dishes), 200, [
+            'page' =&gt; [
+                'number' =&gt; $dishes-&gt;currentPage(),
+                'size' =&gt; $dishes-&gt;perPage(),
+                'total_items' =&gt; $dishes-&gt;total(),
+                'total_pages' =&gt; $dishes-&gt;lastPage(),
+            ],
+        ]);
+    }
+
+    public function store(DishApiRequest $request): JsonResponse
+    {
+        $dish = Dish::create($request-&gt;validated())-&gt;load('menuSection');
+
+        return ApiFormat::success(new DishResource($dish), 201)
+            -&gt;header('Location', route('api.dishes.show', $dish));
+    }
+
+    public function show(Dish $dish): JsonResponse
+    {
+        return ApiFormat::success(new DishResource($dish-&gt;load('menuSection')));
+    }
+
+    public function update(DishApiRequest $request, Dish $dish): JsonResponse
+    {
+        $dish-&gt;update($request-&gt;validated());
+
+        return ApiFormat::success(new DishResource($dish-&gt;load('menuSection')));
+    }
+
+    public function stats(): JsonResponse
+    {
+        $total = Dish::count();
+        $maxPrice = Dish::max('price');
+
+        $bySections = MenuSection::withCount('dishes')
+            -&gt;withMax('dishes', 'price')
+            -&gt;orderBy('sort_order')
+            -&gt;get()
+            -&gt;map(fn (MenuSection $section) =&gt; [
+                'id' =&gt; (int) $section-&gt;id,
+                'name' =&gt; $section-&gt;name,
+                'dishes_count' =&gt; (int) $section-&gt;dishes_count,
+                'max_price' =&gt; $section-&gt;dishes_max_price !== null ? (float) $section-&gt;dishes_max_price : null,
+            ])
+            -&gt;values();
+
+        return ApiFormat::success([
+            'total_dishes' =&gt; $total,
+            'stat_type' =&gt; 'max', // STAT = 9 mod 4 = 1 -&gt; max
+            'field' =&gt; 'price',
+            'max_price' =&gt; $maxPrice !== null ? (float) $maxPrice : null,
+            'by_menu_section' =&gt; $bySections,
+        ]);
+    }
+
+    public function destroy(Dish $dish): Response
+    {
+        $dish-&gt;delete();
+
+        return response()-&gt;noContent(); // 204
+    }
+}</code></pre>
+
+    <div class="m3-file-pill">lpr-evpo/app/Http/Requests/Api/DishApiRequest.php</div>
+    <pre><code>&lt;?php
+
+namespace App\Http\Requests\Api;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class DishApiRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        $dish = $this-&gt;route('dish');
+        $dishId = $dish?-&gt;id;
+        $required = $this-&gt;isMethod('PATCH') ? 'sometimes' : 'required';
+
+        return [
+            'menu_section_id' =&gt; [$required, 'integer', 'exists:menu_sections,id'],
+            'name' =&gt; [
+                $required,
+                'string',
+                'min:2',   // MIN_LEN = 2
+                'max:127', // STR_LEN = 127
+                'regex:/^[\p{L}\d\s«»"\'().,-]+$/u',
+                Rule::unique('dishes')
+                    -&gt;where('menu_section_id', $this-&gt;input('menu_section_id', $dish?-&gt;menu_section_id))
+                    -&gt;ignore($dishId),
+            ],
+            'description' =&gt; ['nullable', 'string', 'max:2000'],
+            'weight_g' =&gt; [$required, 'integer', 'between:10,5000'],
+            'price' =&gt; [$required, 'numeric', 'between:1,100000'],
+            'calories' =&gt; [$required, 'integer', 'between:0,5000'],
+            'is_vegan' =&gt; ['sometimes', 'boolean'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'required' =&gt; 'Поле «:attribute» обязательно для заполнения.',
+            'integer' =&gt; 'Поле «:attribute» должно быть целым числом.',
+            'numeric' =&gt; 'Поле «:attribute» должно быть числом.',
+            'boolean' =&gt; 'Поле «:attribute» должно быть логическим значением (true/false или yes/no).',
+            'exists' =&gt; 'Выбранный раздел меню не существует в базе данных.',
+            'name.min' =&gt; 'Название блюда должно содержать не менее :min символов.',
+            'name.max' =&gt; 'Название блюда не может превышать :max символов.',
+            'name.regex' =&gt; 'Название содержит недопустимые символы.',
+            'name.unique' =&gt; 'В этом разделе меню уже есть блюдо с таким названием.',
+            'between' =&gt; 'Поле «:attribute» должно быть в диапазоне от :min до :max.',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'menu_section_id' =&gt; 'Раздел меню',
+            'name' =&gt; 'Название',
+            'description' =&gt; 'Описание',
+            'weight_g' =&gt; 'Вес (г)',
+            'price' =&gt; 'Цена (₽)',
+            'calories' =&gt; 'Калорийность (ккал)',
+            'is_vegan' =&gt; 'Веганское блюдо',
+        ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this-&gt;has('is_vegan') &amp;&amp; is_string($this-&gt;input('is_vegan'))) {
+            $val = strtolower(trim($this-&gt;input('is_vegan')));
+            if ($val === 'yes') {
+                $this-&gt;merge(['is_vegan' =&gt; true]);
+            } elseif ($val === 'no') {
+                $this-&gt;merge(['is_vegan' =&gt; false]);
+            }
+        }
+    }
+}</code></pre>
+
+    <h3>Задания повышенного уровня ⭐</h3>
+
+    <div class="m3-file-pill">lpr-evpo/app/Http/Controllers/Api/AuthController.php</div>
+    <pre><code>&lt;?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Support\ApiFormat;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+
+class AuthController extends Controller
+{
+    public function login(Request $request): JsonResponse
+    {
+        $credentials = $request-&gt;validate([
+            'email' =&gt; ['required', 'email'],
+            'password' =&gt; ['required', 'string'],
+        ]);
+
+        $user = User::where('email', $credentials['email'])-&gt;first();
+
+        if (! $user || ! Hash::check($credentials['password'], $user-&gt;password)) {
+            return ApiFormat::error('Неверный email или пароль', 401);
+        }
+
+        $token = $user-&gt;createToken('postman')-&gt;plainTextToken;
+
+        return ApiFormat::success([
+            'token' =&gt; $token,
+            'token_type' =&gt; 'Bearer',
+            'user' =&gt; [
+                'id' =&gt; (int) $user-&gt;id,
+                'name' =&gt; $user-&gt;name,
+                'email' =&gt; $user-&gt;email,
+            ],
+        ]);
+    }
+}</code></pre>
+
+    <div class="m3-file-pill">lpr-evpo/app/Http/Middleware/LogApiRequest.php</div>
+    <pre><code>&lt;?php
+
+namespace App\Http\Middleware;
+
+use App\Models\ApiLog;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class LogApiRequest
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $startedAt = microtime(true);
+
+        /** @var Response $response */
+        $response = $next($request);
+
+        $durationMs = (int) round((microtime(true) - $startedAt) * 1000);
+
+        try {
+            ApiLog::create([
+                'method' =&gt; $request-&gt;method(),
+                'path' =&gt; '/'.ltrim($request-&gt;path(), '/'),
+                'status_code' =&gt; $response-&gt;getStatusCode(),
+                'duration_ms' =&gt; $durationMs,
+            ]);
+        } catch (\Throwable) {
+            // Не ломаем ответ API, если таблица логов временно недоступна
+        }
+
+        $response-&gt;headers-&gt;set('X-Student', (string) config('lab.slug'));
+
+        return $response;
+    }
+}</code></pre>
+
+    <div class="m3-section-header"><span class="m3-section-num">6</span><span class="m3-section-title">Тестирование API в Bruno и файлы коллекций</span></div>
+
+    <p>Коллекция и окружение экспортированы в проект:</p>
+    <ul>
+      <li><strong>Postman:</strong> <code>lpr-evpo/postman/LPR20_Evpolov.postman_collection.json</code>, <code>lpr-evpo/postman/LPR20_evpolov.postman_environment.json</code></li>
+      <li><strong>Bruno:</strong> <code>lpr-evpo/bruno/LPR20_Evpolov/</code> (13 запросов <code>00-ping.bru</code> … <code>12-method-not-allowed.bru</code> + окружение <code>LPR20 evpolov.bru</code>)</li>
+      <li><strong>Feature-тесты:</strong> <code>lpr-evpo/tests/Feature/DishApiTest.php</code> — <code>5 passed, 71 assertions, 208 ms</code></li>
+    </ul>
+
+    <figure class="m3-shot">
+      <img src="screenshots/01-login-sanctum.png" alt="01 Login Sanctum">
+      <figcaption>Рис. 3. 01 Login (Sanctum) — POST /api/login → 200 OK, выдача Bearer-токена</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/02-get-dishes-list.png" alt="02 GET Список блюд">
+      <figcaption>Рис. 4. 02 GET Список блюд — GET /api/dishes?per_page=2&amp;sort=-price → 200 OK (формат C)</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/03-post-create-dish-201.png" alt="03 POST Создать блюдо 201">
+      <figcaption>Рис. 5. 03 POST Создать блюдо — POST /api/dishes → 201 Created (id = 23, is_vegan: "yes")</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/04-post-empty-body-422.png" alt="04 POST Пустое тело 422">
+      <figcaption>Рис. 6. 04 POST Пустое тело — POST /api/dishes → 422 Unprocessable Entity (ключ invalid)</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/05-get-single-dish.png" alt="05 GET Одно блюдо">
+      <figcaption>Рис. 7. 05 GET Одно блюдо — GET /api/dishes/1 → 200 OK (is_vegan: "no", вложенный menu_section)</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/06-patch-dish-200.png" alt="06 PATCH Одно поле 200">
+      <figcaption>Рис. 8. 06 PATCH Одно поле — PATCH /api/dishes/3 → 200 OK (price обновлён до 620)</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/07-put-dish-422.png" alt="07 PUT Одно поле 422">
+      <figcaption>Рис. 9. 07 PUT Одно поле — PUT /api/dishes/5 → 422 Unprocessable Entity</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/08-delete-dish-204.png" alt="08 DELETE Удалить блюдо 204">
+      <figcaption>Рис. 10. 08 DELETE Удалить блюдо — DELETE /api/dishes/6 → 204 No Content (пустое тело)</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/09-get-after-delete-404.png" alt="09 GET После удаления 404">
+      <figcaption>Рис. 11. 09 GET После удаления — GET /api/dishes/6 → 404 Not Found (без ключа invalid)</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/10-get-dishes-stats.png" alt="10 GET Статистика dishes-stats">
+      <figcaption>Рис. 12. 10 GET Статистика dishes-stats (⭐) — STAT = max по price всего и по разделам (200 OK)</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/11-post-no-token-401.png" alt="11 POST Без токена 401">
+      <figcaption>Рис. 13. 11 POST Без токена (⭐ Sanctum) — POST /api/dishes → 401 Unauthorized</figcaption>
+    </figure>
+
+    <figure class="m3-shot">
+      <img src="screenshots/12-patch-no-id-405.png" alt="12 PATCH Без id 405">
+      <figcaption>Рис. 14. 12 PATCH Без id — PATCH /api/dishes → 405 Method Not Allowed</figcaption>
+    </figure>
+
+    <div class="m3-section-header"><span class="m3-section-num">7</span><span class="m3-section-title">Ответы на контрольные вопросы</span></div>
+
+    <ol>
+      <li><strong>Какие принципы REST нарушает адрес <code>GET /api/deleteAlbum?id=5</code>?</strong><br>
+        Нарушается ресурсная адресация (в URI указан глагол <code>deleteAlbum</code> вместо ресурса <code>/api/dishes/5</code>) и семантика HTTP-методов (метод <code>GET</code> должен быть безопасным и не изменять состояние сервера; для удаления используется <code>DELETE /api/dishes/5</code>).</li>
+      <li><strong>Чем отличаются коды 401 и 403? 404 и 405? Примеры к нашему API.</strong><br>
+        <code>401 Unauthorized</code> — клиент не прошёл аутентификацию (например, <code>POST /api/dishes</code> без Bearer-токена). <code>403 Forbidden</code> — клиент аутентифицирован, но не имеет прав на операцию. <code>404 Not Found</code> — ресурс не найден (например, <code>GET /api/dishes/6</code> после удаления). <code>405 Method Not Allowed</code> — URI существует, но метод запрещён (например, <code>PATCH /api/dishes</code> без <code>{dish}</code>).</li>
+      <li><strong>Зачем при создании возвращать 201 и заголовок <code>Location</code>?</strong><br>
+        Код <code>201 Created</code> однозначно сигнализирует о создании нового ресурса, а заголовок <code>Location: http://127.0.0.1:8109/api/dishes/{id}</code> передаёт клиенту канонический URI созданной записи для дальнейших обращений.</li>
+      <li><strong>Чем API Resource лучше, чем <code>return Dish::all();</code>?</strong><br>
+        <code>DishResource</code> фиксирует стабильный контракт JSON-ответа, исключает утечку лишних полей БД, явно приводит типы (в том числе <code>is_vegan</code> в <code>"yes"/"no"</code> для формата <strong>C</strong>) и безопасно подгружает связи через <code>whenLoaded('menuSection')</code> без проблемы N+1.</li>
+      <li><strong>Как работает <code>sometimes</code> и почему один Form Request подходит для <code>PUT</code> и <code>PATCH</code>?</strong><br>
+        <code>sometimes</code> применяет правила поля только при его наличии в запросе. Конструкция <code>$this-&gt;isMethod('PATCH') ? 'sometimes' : 'required'</code> делает поля опциональными при частичном обновлении (<code>PATCH</code>) и обязательными при полной замене (<code>PUT</code>), сохраняя единые правила валидации типов, диапазонов и уникальности.</li>
+      <li><strong>Что такое идемпотентность? Какие из наших запросов идемпотентны?</strong><br>
+        Идемпотентность — повторное выполнение запроса даёт то же состояние сервера, что и однократное. Идемпотентны: <code>GET /api/ping</code>, <code>GET /api/dishes</code>, <code>GET /api/dishes/{dish}</code>, <code>GET /api/dishes-stats</code>, <code>PUT /api/dishes/{dish}</code>, <code>DELETE /api/dishes/{dish}</code>. Не идемпотентны: <code>POST /api/dishes</code> и <code>POST /api/login</code> (каждый вызов создаёт новую запись/токен).</li>
+      <li><strong>Зачем маршрутам API префикс имён <code>name('api.')</code>? Что сломается без него?</strong><br>
+        В <code>routes/web.php</code> уже есть веб-ресурс <code>dishes</code> (<code>dishes.index</code>, <code>dishes.store</code> и др.). Без <code>name('api.')</code> API-маршруты перезапишут имена веб-маршрутов: ссылки <code>route('dishes.index')</code> в Blade станут вести на <code>/api/dishes</code>, а <code>route('api.dishes.show', $dish)</code> в заголовке <code>Location</code> вызовет <code>RouteNotFoundException</code>.</li>
+    </ol>
+
+    <div class="m3-section-header"><span class="m3-section-num">8</span><span class="m3-section-title">Приложения и история Git</span></div>
+
+    <p>Полная история коммитов сохранена в <code>git-log-lpr20.txt</code> (в корне проекта и в <code>report20/git-log-lpr20.txt</code>), а выводы консольных команд — в <code>report20/vyvody-komand.txt</code>.</p>
+
+    <div class="m3-file-pill">git log --oneline -n 6</div>
+    <pre><code>ba762b6 ЛПР20 п.5: коллекция Postman
+2b7b122 ЛПР20 ⭐: задания повышенного уровня
+353a989 ЛПР20 п.4: ошибки в JSON
+335a506 ЛПР20 п.3: API-контроллер
+869c1c4 ЛПР20 п.2: формат ответа и ресурс
+a5e7734 ЛПР19: скриншоты CMD Windows 11 в отчёте</code></pre>
+  </main>
+</body>
+</html>

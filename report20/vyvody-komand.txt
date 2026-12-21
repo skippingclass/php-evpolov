@@ -1,0 +1,66 @@
+============================================================
+ЛПР № 20 — выводы команд для отчёта
+Вариант V = 9: Ресторан (MenuSection, Dish, Ingredient)
+Параметры: N = 9, SLUG = evpolov, PORT = 8109, DB = lpr_evpolov,
+           PER_PAGE = 4, MIN_LEN = 2, STR_LEN = 127,
+           SORT = по name (А→Я), FORMAT = C (9 mod 3 = 0),
+           STAT = max (9 mod 4 = 1) по полю price
+Код занятия: D3-VUMO
+============================================================
+
+------------------------------------------------------------
+1. Список маршрутов API: php artisan route:list --path=api
+------------------------------------------------------------
+> php artisan route:list --path=api
+
+  GET|HEAD   api/dishes ............ api.dishes.index › Api\DishController@index
+  POST       api/dishes ............ api.dishes.store › Api\DishController@store
+  GET|HEAD   api/dishes-stats ...... api.dishes.stats › Api\DishController@stats
+  GET|HEAD   api/dishes/{dish} ..... api.dishes.show › Api\DishController@show
+  PUT|PATCH  api/dishes/{dish} ..... api.dishes.update › Api\DishController@update
+  DELETE     api/dishes/{dish} ..... api.dishes.destroy › Api\DishController@destroy
+  POST       api/login ............. api.login › Api\AuthController@login
+  GET|HEAD   api/ping .............. routes/api.php:7
+
+  Showing [8] routes
+
+------------------------------------------------------------
+2. Автоматические Feature-тесты API: php artisan test --filter=DishApiTest
+------------------------------------------------------------
+> cd lpr-evpo
+> php artisan test --filter=DishApiTest
+
+{"tool":"phpunit","result":"passed","tests":5,"passed":5,"assertions":71,"duration_ms":208}
+
+Проверяемые сценарии в tests/Feature/DishApiTest.php:
+  1) GET /api/ping -> 200 OK, Content-Type: application/json, X-Student: evpolov
+  2) POST /api/login -> 200 OK, выдача Bearer-токена Sanctum в формате C
+  3) Полный CRUD-цикл /api/dishes (GET list, POST 201 + Location, GET show,
+     PATCH 200, PUT 422, DELETE 204, GET after delete 404)
+  4) Ошибки в формате C: 401 без токена, 422 при пустом теле / битом JSON (с ключом invalid),
+     404 (без ключа invalid), 405 при PATCH /api/dishes без id
+  5) ⭐ GET /api/dishes-stats -> 200 OK, агрегат STAT = max по полю price (всего и по разделам)
+     и запись обращений в таблицу api_logs через middleware LogApiRequest
+
+------------------------------------------------------------
+3. Экспортированные файлы коллекций (Postman и Bruno)
+------------------------------------------------------------
+Postman (lpr-evpo/postman/):
+  - LPR20_Evpolov.postman_collection.json
+  - LPR20_evpolov.postman_environment.json
+
+Bruno (lpr-evpo/bruno/LPR20_Evpolov/):
+  - bruno.json
+  - collection.bru
+  - environments/LPR20 evpolov.bru
+  - 00-ping.bru ... 12-method-not-allowed.bru (13 запросов)
+
+------------------------------------------------------------
+4. История коммитов ЛПР № 20 (git log --oneline -n 6)
+------------------------------------------------------------
+ba762b6 ЛПР20 п.5: коллекция Postman
+2b7b122 ЛПР20 ⭐: задания повышенного уровня
+353a989 ЛПР20 п.4: ошибки в JSON
+335a506 ЛПР20 п.3: API-контроллер
+869c1c4 ЛПР20 п.2: формат ответа и ресурс
+a5e7734 ЛПР19: скриншоты CMD Windows 11 в отчёте

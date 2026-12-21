@@ -1,0 +1,789 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ЛПР № 18 — Отчёт</title><style>@page{size:A4;margin:18mm 16mm}body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45;color:#111;max-width:900px;margin:30px auto;padding:0 20px}h1,h2,h3{font-family:"Segoe UI",Arial,sans-serif;line-height:1.25}h1{font-size:22pt;border-bottom:2px solid #333;padding-bottom:8px}h2{font-size:16pt;margin-top:28px;border-bottom:1px solid #bbb;padding-bottom:4px}h3{font-size:13pt;margin-top:20px}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #999;padding:6px 8px;vertical-align:top;font-size:11.5pt}th{background:#eef1f5}code{font-family:Consolas,"Courier New",monospace;font-size:10pt;background:#f3f3f3;padding:1px 4px;border-radius:3px}pre{background:#f6f8fa;border:1px solid #d0d7de;border-radius:5px;padding:12px;overflow-x:auto;font-size:9.5pt;line-height:1.35;page-break-inside:avoid}pre code{background:none;padding:0;font-size:9.5pt}blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid #999;background:#f7f7f7}hr{border:0;border-top:1px solid #ccc;margin:24px 0}img{max-width:100%;height:auto;border:1px solid #bbb;margin:10px 0;display:block}@media print{body{max-width:none;margin:0;padding:0}h2{page-break-after:avoid}pre,table{page-break-inside:avoid}}</style></head><body><h1>Лабораторно-практическая работа № 18</h1>
+<h2>Основы разработки backend-приложения на Laravel</h2>
+<p><strong>Выполнил:</strong> Евполов Владислав<br><strong>Группа:</strong> П-24-67б<br><strong>Дисциплина:</strong> Web-программирование<br><strong>Вариант V = 9:</strong> Ресторан (MenuSection — раздел меню, Dish — блюдо, Ingredient — ингредиент)</p>
+<hr>
+<h2>1. Карточка персональных параметров</h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ФИО</td>
+<td>Евполов Владислав</td>
+</tr>
+<tr>
+<td>Группа</td>
+<td>П-24-67б</td>
+</tr>
+<tr>
+<td>N</td>
+<td>9</td>
+</tr>
+<tr>
+<td>V = ((N − 1) mod 30) + 1</td>
+<td>9 — Ресторан</td>
+</tr>
+<tr>
+<td>SLUG</td>
+<td>evpolov</td>
+</tr>
+<tr>
+<td>PORT = 8100 + N</td>
+<td>8109</td>
+</tr>
+<tr>
+<td>ITEMS = 5 + (N mod 3)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>CODE_L = 2 + (N mod 2)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>CODE_D = 2 + (N mod 4)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>DB = lpr_ + SLUG</td>
+<td>lpr_evpolov</td>
+</tr>
+<tr>
+<td>PER_PAGE = 3 + (N mod 4)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>MIN_LEN = 2 + (N mod 3)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>STR_LEN = 100 + 3·N</td>
+<td>127</td>
+</tr>
+<tr>
+<td>SEED = 12 + N</td>
+<td>21</td>
+</tr>
+<tr>
+<td>PARENTS = 3 + (N mod 3)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>ON_DELETE (N нечётный)</td>
+<td>cascade</td>
+</tr>
+<tr>
+<td>SORT (N нечётный)</td>
+<td>по основному строковому полю А→Я (name)</td>
+</tr>
+<tr>
+<td>FORMAT = N mod 3</td>
+<td>0 → C</td>
+</tr>
+<tr>
+<td>STAT = N mod 4</td>
+<td>1 → max</td>
+</tr>
+<tr>
+<td>Код занятия</td>
+<td>LPR18-POPOV</td>
+</tr>
+<tr>
+<td>APP_NAME</td>
+<td>LPR evpolov</td>
+</tr>
+<tr>
+<td>URL запуска</td>
+<td><a href="http://127.0.0.1:8109">http://127.0.0.1:8109</a></td>
+</tr>
+<tr>
+<td>Первые 8 символов APP_KEY</td>
+<td>NWDJixUx</td>
+</tr>
+</tbody></table>
+<p><strong>Предметная область:</strong> ресторан. Родительская сущность — <code>MenuSection</code> (раздел меню: <code>name</code>, <code>sort_order</code>), основная сущность — <code>Dish</code> (блюдо: <code>name</code> str(120), <code>weight_g</code> int, <code>price</code> dec, <code>calories</code> int, <code>is_vegan</code> bool). Сущность <code>Ingredient</code> относится к связи «многие-ко-многим» и будет использоваться в ЛПР № 19–20; в ЛПР № 18 реализованы разделы меню и блюда.</p>
+<p>Коды блюд имеют формат 3 заглавные латинские буквы, дефис и 3 цифры: <code>SAL-101</code>, <code>SOU-201</code>, <code>HOT-302</code> и т. д.</p>
+<p><strong>Отметки КТ:</strong></p>
+<ul>
+<li>КТ 18.1 — каталог с подвалом и кодом занятия: выполнено (скриншот 01).</li>
+<li>КТ 18.2 — работа POST-формы и объяснение <code>@csrf</code>: выполнено (скриншоты 10–11).</li>
+</ul>
+<hr>
+<h2>2. Наблюдение 1. <code>php artisan about</code> и <code>php artisan route:list</code></h2>
+<p>Точная версия Laravel: <strong>13.48.0</strong>.<br>Версия PHP: <strong>8.4.19</strong>.<br>Первые 8 символов <code>APP_KEY</code> (после <code>base64:</code>): <strong>NWDJixUx</strong>.<br>Команда <code>php artisan route:list</code> показала <strong>12 маршрутов</strong>.</p>
+<p>Маршрут, объявленный не в <code>routes/web.php</code>: <strong><code>GET|HEAD up</code></strong> (health-check Laravel). Он подключается в <code>bootstrap/app.php</code> параметром <code>health: &#39;/up&#39;</code> в <code>withRouting(...)</code>. Также вне <code>web.php</code> подключаются служебные маршруты <code>storage/{path}</code> из <code>FilesystemServiceProvider</code>.</p>
+<p>Фрагмент вывода <code>php artisan about</code>:</p>
+<pre><code class="language-text">Environment ..
+ Application Name .. LPR evpolov
+ Laravel Version .. 13.48.0
+ PHP Version .. 8.4.19
+ Composer Version .. -
+ Environment .. local
+ Debug Mode .. ENABLED
+ URL .. 127.0.0.1:8109
+ Maintenance Mode .. OFF
+ Timezone .. UTC
+ Locale .. ru
+
+ Cache ..
+ Config .. NOT CACHED
+ Events .. NOT CACHED
+ Routes .. NOT CACHED
+ Views .. CACHED
+
+ Drivers ..
+ Broadcasting .. log
+ Cache .. database
+ Database .. sqlite
+ Logs .. stack / single
+ Mail .. log
+ Queue .. database
+ Session .. database
+</code></pre>
+<p>Фрагмент вывода <code>php artisan route:list</code>:</p>
+<pre><code class="language-text"> GET|HEAD / .. routes/web.php:7
+ GET|HEAD catalog .. catalog.index › CatalogController@index
+ GET|HEAD catalog/code/{code} .. catalog.code › CatalogController@byCode
+ GET|HEAD catalog/section/{section?} .. catalog.section › CatalogController@bySection
+ GET|HEAD catalog/stats .. catalog.stats › CatalogController@stats
+ GET|HEAD catalog/{id} .. catalog.show › CatalogController@show
+ GET|HEAD feedback .. feedback.form › PageController@feedbackForm
+ POST feedback .. feedback.send › PageController@feedbackSend
+ GET|HEAD hello/{name?} .. hello › routes/web.php:21
+ GET|HEAD storage/{path} storage.local › FilesystemServiceProvider
+ PUT storage/{path} storage.local.upload › FilesystemServiceProvider
+ GET|HEAD up .. Illuminate\Foundation › HealthCheck
+
+ Showing [12] routes
+</code></pre>
+<p>Проверка конфигурации:</p>
+<pre><code class="language-text">&gt; php artisan tinker --execute=&quot;echo config(&#39;lab.code&#39;);&quot;
+LPR18-POPOV
+</code></pre>
+<hr>
+<h2>3. Наблюдение 2. Маршрут <code>/hello/{name?}</code></h2>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Код ответа</th>
+<th>Текст ответа</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/hello</code></td>
+<td>200</td>
+<td><code>Привет, гость!</code></td>
+</tr>
+<tr>
+<td><code>/hello/Vladislav</code></td>
+<td>200</td>
+<td><code>Привет, Vladislav!</code></td>
+</tr>
+<tr>
+<td><code>/hello/Владислав</code> (до исправления, <code>whereAlpha</code>)</td>
+<td>404</td>
+<td>Not Found</td>
+</tr>
+<tr>
+<td><code>/hello/Владислав</code> (после исправления)</td>
+<td>200</td>
+<td><code>Привет, Владислав!</code></td>
+</tr>
+</tbody></table>
+<p><strong>Объяснение.</strong> Ограничение <code>whereAlpha(&#39;name&#39;)</code> задаёт регулярное выражение только для латинских букв <code>[a-zA-Z]+</code>, поэтому кириллическое имя не подходит под условие маршрута и Laravel возвращает 404 ещё до вызова замыкания.</p>
+<p><strong>Решение.</strong> Ограничение заменено на класс Unicode-букв <code>\p{L}</code>:</p>
+<pre><code class="language-php">Route::get(&#39;/hello/{name?}&#39;, function (string $name = &#39;гость&#39;) {
+    return &quot;Привет, {$name}!&quot;;
+})-&gt;where(&#39;name&#39;, &#39;[\p{L}]+&#39;)-&gt;name(&#39;hello&#39;);
+</code></pre>
+<p>Скриншот: <code>screenshots/08-hello-cyrillic.png</code>.</p>
+<p><img src="screenshots/08-hello-cyrillic.png" alt="Маршрут /hello с кириллическим именем"></p>
+<hr>
+<h2>4. Наблюдение 3. Каталог, поиск, коды ответов</h2>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Код ответа</th>
+<th>Что показано</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/catalog?q=Цезарь</code></td>
+<td>200</td>
+<td>Меню ресторана, одна строка — «Цезарь с курицей» (Салаты, 220 г, 520,00 ₽)</td>
+</tr>
+<tr>
+<td><code>/catalog/5</code></td>
+<td>200</td>
+<td>Карточка «Паста карбонара» (HOT-302, Горячие блюда, 280 г, 690,00 ₽, 650 ккал, не веган)</td>
+</tr>
+<tr>
+<td><code>/catalog/6</code></td>
+<td>404</td>
+<td>Своя страница 404 — записи с <code>id = 6</code> нет</td>
+</tr>
+<tr>
+<td><code>/catalog/abc</code></td>
+<td>404</td>
+<td>404 — маршрут не совпал</td>
+</tr>
+<tr>
+<td><code>/catalog/code/SOU-201</code></td>
+<td>200</td>
+<td>Карточка «Борщ с говядиной» (Супы, 350 г, 390,00 ₽, 410 ккал)</td>
+</tr>
+<tr>
+<td><code>/catalog/code/sou-201</code></td>
+<td>404</td>
+<td>404 — строчные буквы не подходят под регулярку <code>[A-Z]{3}-[0-9]{3}</code></td>
+</tr>
+</tbody></table>
+<p><strong>Почему <code>/catalog/abc</code> даёт 404, хотя в контроллере нет проверки на буквы?</strong><br>Потому что проверка выполняется на уровне маршрута ограничением <code>-&gt;whereNumber(&#39;id&#39;)</code>. Строка <code>abc</code> не соответствует регулярному выражению <code>[0-9]+</code>, поэтому маршрут <code>catalog/{id}</code> не считается совпавшим, и Laravel возвращает 404, не вызывая <code>CatalogController@show</code>.</p>
+<p>Скриншоты:</p>
+<ul>
+<li><code>screenshots/01-catalog.png</code> — основное меню;</li>
+<li><code>screenshots/02-catalog-search.png</code> — поиск по фрагменту «Цезарь»;</li>
+<li><code>screenshots/03-dish-show.png</code> — карточка блюда <code>/catalog/5</code>;</li>
+<li><code>screenshots/04-dish-by-code.png</code> — поиск по коду <code>/catalog/code/SOU-201</code>;</li>
+<li><code>screenshots/05-section-filter.png</code> — фильтр по разделу «Салаты»;</li>
+<li><code>screenshots/09-404-custom.png</code> — своя страница 404 с запрошенным путём.</li>
+</ul>
+<p><img src="screenshots/01-catalog.png" alt="Меню ресторана"></p>
+<p><img src="screenshots/02-catalog-search.png" alt="Поиск по фрагменту «Цезарь»"></p>
+<p><img src="screenshots/03-dish-show.png" alt="Карточка блюда /catalog/5"></p>
+<p><img src="screenshots/04-dish-by-code.png" alt="Поиск блюда по коду /catalog/code/SOU-201"></p>
+<p><img src="screenshots/05-section-filter.png" alt="Фильтр по разделу «Салаты»"></p>
+<p><img src="screenshots/09-404-custom.png" alt="Своя страница 404"></p>
+<hr>
+<h2>5. Наблюдение 4. POST-форма обратной связи</h2>
+<h3>1. Методы и коды двух запросов</h3>
+<pre><code class="language-text">GET  /feedback -&gt; 200 (открытие формы)
+POST /feedback -&gt; 302 (Location: http://127.0.0.1:8109/feedback)
+GET  /feedback -&gt; 200 (страница с сообщением)
+</code></pre>
+<p><strong>Почему запросов два?</strong> Используется шаблон PRG (Post/Redirect/Get): после POST контроллер возвращает <code>redirect()-&gt;route(&#39;feedback.form&#39;)-&gt;with(&#39;status&#39;, ...)</code>. Браузер выполняет новый GET на <code>/feedback</code>. Это защищает от повторной отправки формы при обновлении страницы и позволяет показать flash-сообщение один раз.</p>
+<h3>2. Удаление <code>@csrf</code></h3>
+<p>При отправке формы без <code>@csrf</code> сервер возвращает <strong>419 Page Expired</strong> (CSRF token mismatch). В исходном коде страницы директива <code>@csrf</code> превращается в скрытое поле:</p>
+<pre><code class="language-html">&lt;input type=&quot;hidden&quot; name=&quot;_token&quot; value=&quot;...&quot; autocomplete=&quot;off&quot;&gt;
+</code></pre>
+<p><code>@csrf</code> вставляет CSRF-токен текущей сессии. При отправке формы middleware проверяет его и при несовпадении/отсутствии отклоняет запрос с кодом 419.</p>
+<h3>3. Текст <code>&lt;b&gt;жирный&lt;/b&gt;</code></h3>
+<p>Текст выводится как обычные символы <code>&lt;b&gt;жирный&lt;/b&gt;</code>, не превращаясь в жирный шрифт. В HTML-исходнике он экранирован:</p>
+<pre><code class="language-html">&amp;lt;b&amp;gt;жирный&amp;lt;/b&amp;gt;
+</code></pre>
+<p>Blade-конструкция <code>{{ ... }}</code> выполняет <code>htmlspecialchars</code>, поэтому HTML-теги из пользовательского ввода не исполняются (защита от XSS).</p>
+<p>Скриншоты:</p>
+<ul>
+<li><code>screenshots/10-feedback-form.png</code> — заполненная форма;</li>
+<li><code>screenshots/11-feedback-sent.png</code> — форма после отправки с сообщением об успехе.</li>
+</ul>
+<p><img src="screenshots/10-feedback-form.png" alt="Заполненная форма обратной связи"></p>
+<p><img src="screenshots/11-feedback-sent.png" alt="Форма после отправки: сообщение об успехе"></p>
+<hr>
+<h2>6. Журнал ошибок</h2>
+<h3>Ошибка 1. Composer не запускал Laravel на PHP 8.3</h3>
+<p><strong>Вывод терминала:</strong></p>
+<pre><code class="language-text">C:\OSPanel\home\kife-lpr18\lpr-evpo&gt; C:\OSPanel\modules\PHP-8.3\php.exe artisan about
+
+Fatal error: Uncaught RuntimeException: Composer detected issues in your platform:
+Your Composer dependencies require a PHP version &quot;&gt;= 8.4.1&quot;. You are running 8.3.30.
+in C:\OSPanel\home\kife-lpr18\lpr-evpo\vendor\composer\platform_check.php:22
+</code></pre>
+<p><strong>Причина:</strong> Laravel 13 требует PHP не ниже 8.4.1, а в OSPanel для проекта был выбран PHP 8.3.30.</p>
+<p><strong>Решение:</strong> переключил проект на PHP 8.4 и выполняю команды через <code>C:\OSPanel\modules\PHP-8.4\php.exe</code>. Версия PHP в проекте — 8.4.19.</p>
+<p>Скриншот: <code>screenshots/12-error-php83.png</code>.</p>
+<p><img src="screenshots/12-error-php83.png" alt="Ошибка запуска Laravel на PHP 8.3"></p>
+<h3>Ошибка 2. <code>Could not open input file: artisan</code></h3>
+<p><strong>Вывод терминала:</strong></p>
+<pre><code class="language-text">C:\OSPanel\home\kife-lpr18&gt; C:\OSPanel\modules\PHP-8.4\php.exe artisan about
+Could not open input file: artisan
+</code></pre>
+<p><strong>Причина:</strong> команда <code>artisan</code> была запущена из корня Git-репозитория <code>kife-lpr18</code>, а файл <code>artisan</code> находится в каталоге Laravel-проекта <code>lpr-evpo</code>.</p>
+<p><strong>Решение:</strong> перешёл в каталог проекта и повторил команду:</p>
+<pre><code class="language-text">C:\OSPanel\home\kife-lpr18&gt; cd lpr-evpo
+C:\OSPanel\home\kife-lpr18\lpr-evpo&gt; C:\OSPanel\modules\PHP-8.4\php.exe artisan about
+</code></pre>
+<p>Скриншот: <code>screenshots/13-error-root-artisan.png</code>.</p>
+<p><img src="screenshots/13-error-root-artisan.png" alt="Ошибка запуска artisan из корня репозитория"></p>
+<h3>Результат тестов</h3>
+<p>После исправления ошибок и реализации варианта тесты проходят: <strong>12 passed, 40 assertions</strong>.</p>
+<p>Скриншот: <code>screenshots/14-tests-passed.png</code>.</p>
+<p><img src="screenshots/14-tests-passed.png" alt="Успешный запуск тестов"></p>
+<hr>
+<h2>7. Задания повышенного уровня</h2>
+<ol>
+<li><p><strong><code>/catalog/stats</code></strong> — выводит количество блюд, среднюю, минимальную и максимальную цену через методы коллекции <code>count()</code>, <code>avg()</code>, <code>min()</code>, <code>max()</code>:</p>
+<ul>
+<li>количество блюд — <strong>5</strong>;</li>
+<li>средняя цена — <strong>674,00 ₽</strong>;</li>
+<li>минимальная цена — <strong>390,00 ₽</strong>;</li>
+<li>максимальная цена — <strong>1 290,00 ₽</strong>.</li>
+</ul>
+<p>Маршрут <code>/catalog/stats</code> объявлен в <code>routes/web.php</code> раньше динамического <code>/catalog/{id}</code>, чтобы не возникало конфликта. Скриншот: <code>screenshots/07-stats.png</code>.</p>
+</li>
+<li><p><strong><code>/catalog/section</code> без параметра</strong> — выводит разделы меню, отсортированные по <code>sort_order</code>, со ссылками на фильтр: <code>collect($this-&gt;sections())-&gt;sortBy(&#39;sort_order&#39;)-&gt;pluck(&#39;name&#39;)-&gt;values()</code>. Скриншот: <code>screenshots/06-sections-list.png</code>; фильтр по разделу «Салаты» — <code>screenshots/05-section-filter.png</code>.</p>
+</li>
+<li><p><strong>Своя страница 404</strong> — <code>resources/views/errors/404.blade.php</code> наследует <code>layouts.app</code>, показывает <code>request()-&gt;path()</code> и ФИО/группу. Скриншот: <code>screenshots/09-404-custom.png</code>.</p>
+</li>
+</ol>
+<p><img src="screenshots/07-stats.png" alt="Статистика меню"></p>
+<p><img src="screenshots/06-sections-list.png" alt="Список разделов меню"></p>
+<hr>
+<h2>8. Ответы на контрольные вопросы</h2>
+<p><strong>1. Опишите путь запроса <code>GET /catalog/2</code>: какие файлы участвуют и в каком порядке.</strong></p>
+<p>Браузер → <code>public/index.php</code> → <code>bootstrap/app.php</code> (создание приложения, подключение <code>routes/web.php</code> через <code>withRouting</code>) → middleware группы <code>web</code> → <code>routes/web.php</code>: маршрут <code>catalog/{id}</code> с ограничением <code>whereNumber(&#39;id&#39;)</code> и действием <code>CatalogController@show</code> → <code>app/Http/Controllers/CatalogController.php</code>, метод <code>show(2)</code> → выборка записи из массива <code>dishes()</code> через коллекцию <code>firstWhere(&#39;id&#39;, 2)</code> (находится «Греческий салат») → возврат <code>view(&#39;catalog.show&#39;, [...])</code> → Blade-шаблон <code>resources/views/catalog/show.blade.php</code>, который подключает макет <code>resources/views/layouts/app.blade.php</code> → готовый HTML-ответ браузеру.</p>
+<p><strong>2. Почему <code>.env</code> не хранится в Git? Для чего нужен <code>.env.example</code>?</strong></p>
+<p><code>.env</code> содержит настройки конкретной машины и секреты: <code>APP_KEY</code>, пароли БД и почты, локальные URL. Эти данные у каждого разработчика/сервера свои, их нельзя коммитить в репозиторий. <code>.env.example</code> — шаблон со списком необходимых переменных без секретов; по нему новый разработчик создаёт свой <code>.env</code> командой <code>cp .env.example .env</code> и заполняет значения.</p>
+<p><strong>3. Чем <code>config(&#39;lab.code&#39;)</code> отличается от <code>env(&#39;LAB_CODE&#39;)</code>? Что изменится после <code>php artisan config:cache</code>?</strong></p>
+<p><code>env(&#39;LAB_CODE&#39;)</code> читает значение непосредственно из <code>.env</code> (точнее, из окружения процесса). <code>config(&#39;lab.code&#39;)</code> читает значение из массива конфигурации, который формируется файлом <code>config/lab.php</code> (в нём вызывается <code>env(&#39;LAB_CODE&#39;, ...)</code>). После <code>php artisan config:cache</code> все конфигурационные файлы один раз выполняются и кэшируются в <code>bootstrap/cache/config.php</code>; <code>.env</code> больше не загружается. Поэтому <code>config(&#39;lab.code&#39;)</code> продолжит возвращать закэшированное значение, а <code>env(&#39;LAB_CODE&#39;)</code> вернёт <code>null</code>. Изменения в <code>.env</code> после кэширования не подействуют, пока не выполнить <code>php artisan config:clear</code> (или заново <code>config:cache</code>).</p>
+<p><strong>4. Чем отличаются <code>$request-&gt;query(&#39;x&#39;)</code> и <code>$request-&gt;input(&#39;x&#39;)</code>?</strong></p>
+<p><code>$request-&gt;query(&#39;x&#39;)</code> читает параметр только из строки запроса (GET-параметры, например <code>?x=1</code>). <code>$request-&gt;input(&#39;x&#39;)</code> читает входные данные запроса в целом: сначала из тела запроса (POST-поля), а также из query-параметров. То есть <code>input()</code> универсален для GET и POST, а <code>query()</code> — только для query string.</p>
+<p><strong>5. Почему после POST-формы возвращается <code>redirect()</code>, а не <code>view()</code>?</strong></p>
+<p>Чтобы реализовать шаблон PRG (Post/Redirect/Get): после успешной обработки POST браузер перенаправляется на GET-страницу. При обновлении страницы браузер повторит GET, а не POST, поэтому форма не отправится повторно. Кроме того, у страницы становится обычный URL, а flash-сообщение <code>with(&#39;status&#39;, ...)</code> показывается один раз.</p>
+<p><strong>6. Что такое CSRF-атака и как <code>@csrf</code> от неё защищает?</strong></p>
+<p>CSRF (Cross-Site Request Forgery) — атака, при которой сторонний сайт заставляет браузер уже авторизованного пользователя отправить поддельный запрос на доверенный сайт; браузер автоматически прикладывает cookies сессии. Laravel защищается CSRF-токеном: <code>@csrf</code> добавляет в форму скрытое поле <code>_token</code> со случайным токеном текущей сессии. При POST middleware сравнивает токен из запроса с токеном сессии; без совпадения возвращается 419. Сторонний сайт не может прочитать токен из-за политики Same-Origin Policy, поэтому не может подделать корректный запрос.</p>
+<p><strong>7. Что будет, если в <code>web.php</code> убрать <code>whereNumber(&#39;id&#39;)</code> и открыть <code>/catalog/abc</code>?</strong></p>
+<p>Запрос совпадёт с маршрутом <code>catalog/{id}</code>, и Laravel вызовет <code>CatalogController@show(&#39;abc&#39;)</code>. Так как в методе объявлен тип <code>int $id</code>, PHP выбросит <code>TypeError</code> (строка <code>abc</code> не является числом), и пользователь получит ответ <strong>500 Internal Server Error</strong> (при включённом debug — страницу ошибки Laravel). Если бы типизация <code>int</code> отсутствовала, <code>firstWhere(&#39;id&#39;, &#39;abc&#39;)</code> вернул бы <code>null</code>, и <code>abort_if(! $dish, 404)</code> дал бы 404. Ограничение <code>whereNumber(&#39;id&#39;)</code> как раз не пускает нечисловые значения в контроллер.</p>
+<hr>
+<h2>9. Листинги файлов</h2>
+<h3><code>routes/web.php</code></h3>
+<pre><code class="language-php">&lt;?php
+
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\PageController;
+use Illuminate\Support\Facades\Route;
+
+Route::get(&#39;/&#39;, fn () =&gt; redirect()-&gt;route(&#39;catalog.index&#39;));
+
+Route::prefix(&#39;catalog&#39;)-&gt;name(&#39;catalog.&#39;)-&gt;controller(CatalogController::class)-&gt;group(function () {
+    Route::get(&#39;/&#39;, &#39;index&#39;)-&gt;name(&#39;index&#39;);
+    Route::get(&#39;/stats&#39;, &#39;stats&#39;)-&gt;name(&#39;stats&#39;);
+    Route::get(&#39;/section/{section?}&#39;, &#39;bySection&#39;)-&gt;name(&#39;section&#39;);
+    Route::get(&#39;/code/{code}&#39;, &#39;byCode&#39;)
+        -&gt;where(&#39;code&#39;, &#39;[A-Z]{3}-[0-9]{3}&#39;)-&gt;name(&#39;code&#39;);
+    Route::get(&#39;/{id}&#39;, &#39;show&#39;)-&gt;whereNumber(&#39;id&#39;)-&gt;name(&#39;show&#39;);
+});
+
+Route::get(&#39;/feedback&#39;, [PageController::class, &#39;feedbackForm&#39;])-&gt;name(&#39;feedback.form&#39;);
+Route::post(&#39;/feedback&#39;, [PageController::class, &#39;feedbackSend&#39;])-&gt;name(&#39;feedback.send&#39;);
+
+Route::get(&#39;/hello/{name?}&#39;, function (string $name = &#39;гость&#39;) {
+    return &quot;Привет, {$name}!&quot;;
+})-&gt;where(&#39;name&#39;, &#39;[\p{L}]+&#39;)-&gt;name(&#39;hello&#39;);
+</code></pre>
+<h3><code>config/lab.php</code></h3>
+<pre><code class="language-php">&lt;?php
+return [
+    &#39;student&#39; =&gt; env(&#39;LAB_STUDENT&#39;, &#39;Не указан&#39;),
+    &#39;slug&#39; =&gt; env(&#39;LAB_SLUG&#39;, &#39;unknown&#39;),
+    &#39;group&#39; =&gt; env(&#39;LAB_GROUP&#39;, &#39;&#39;),
+    &#39;number&#39; =&gt; (int) env(&#39;LAB_N&#39;, 0),
+    &#39;code&#39; =&gt; env(&#39;LAB_CODE&#39;, &#39;—&#39;),
+];
+</code></pre>
+<h3><code>app/Http/Controllers/CatalogController.php</code></h3>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class CatalogController extends Controller
+{
+    // Временное хранилище: в ЛПР № 19 его заменит база данных
+    private function sections(): array
+    {
+        return [
+            [&#39;name&#39; =&gt; &#39;Салаты&#39;, &#39;sort_order&#39; =&gt; 1],
+            [&#39;name&#39; =&gt; &#39;Супы&#39;, &#39;sort_order&#39; =&gt; 2],
+            [&#39;name&#39; =&gt; &#39;Горячие блюда&#39;, &#39;sort_order&#39; =&gt; 3],
+        ];
+    }
+
+    private function dishes(): array
+    {
+        return [
+            [
+                &#39;id&#39; =&gt; 1,
+                &#39;code&#39; =&gt; &#39;SAL-101&#39;,
+                &#39;name&#39; =&gt; &#39;Цезарь с курицей&#39;,
+                &#39;section&#39; =&gt; &#39;Салаты&#39;,
+                &#39;weight_g&#39; =&gt; 220,
+                &#39;price&#39; =&gt; 520.00,
+                &#39;calories&#39; =&gt; 340,
+                &#39;is_vegan&#39; =&gt; false,
+            ],
+            [
+                &#39;id&#39; =&gt; 2,
+                &#39;code&#39; =&gt; &#39;SAL-102&#39;,
+                &#39;name&#39; =&gt; &#39;Греческий салат&#39;,
+                &#39;section&#39; =&gt; &#39;Салаты&#39;,
+                &#39;weight_g&#39; =&gt; 250,
+                &#39;price&#39; =&gt; 480.00,
+                &#39;calories&#39; =&gt; 280,
+                &#39;is_vegan&#39; =&gt; true,
+            ],
+            [
+                &#39;id&#39; =&gt; 3,
+                &#39;code&#39; =&gt; &#39;SOU-201&#39;,
+                &#39;name&#39; =&gt; &#39;Борщ с говядиной&#39;,
+                &#39;section&#39; =&gt; &#39;Супы&#39;,
+                &#39;weight_g&#39; =&gt; 350,
+                &#39;price&#39; =&gt; 390.00,
+                &#39;calories&#39; =&gt; 410,
+                &#39;is_vegan&#39; =&gt; false,
+            ],
+            [
+                &#39;id&#39; =&gt; 4,
+                &#39;code&#39; =&gt; &#39;HOT-301&#39;,
+                &#39;name&#39; =&gt; &#39;Стейк рибай&#39;,
+                &#39;section&#39; =&gt; &#39;Горячие блюда&#39;,
+                &#39;weight_g&#39; =&gt; 320,
+                &#39;price&#39; =&gt; 1290.00,
+                &#39;calories&#39; =&gt; 820,
+                &#39;is_vegan&#39; =&gt; false,
+            ],
+            [
+                &#39;id&#39; =&gt; 5,
+                &#39;code&#39; =&gt; &#39;HOT-302&#39;,
+                &#39;name&#39; =&gt; &#39;Паста карбонара&#39;,
+                &#39;section&#39; =&gt; &#39;Горячие блюда&#39;,
+                &#39;weight_g&#39; =&gt; 280,
+                &#39;price&#39; =&gt; 690.00,
+                &#39;calories&#39; =&gt; 650,
+                &#39;is_vegan&#39; =&gt; false,
+            ],
+        ]; // ровно ITEMS = 5 записей
+    }
+
+    // GET /catalog?q=...&amp;sort=...
+    public function index(Request $request)
+    {
+        $dishes = collect($this-&gt;dishes());
+        $search = $request-&gt;query(&#39;q&#39;);
+
+        if ($search) {
+            $dishes = $dishes-&gt;filter(fn ($d) =&gt; mb_stripos($d[&#39;name&#39;], $search) !== false);
+        }
+
+        $sort = $request-&gt;query(&#39;sort&#39;, &#39;name&#39;);
+        if (in_array($sort, [&#39;name&#39;, &#39;price&#39;, &#39;calories&#39;], true)) {
+            $dishes = $dishes-&gt;sortBy($sort);
+        }
+
+        return view(&#39;catalog.index&#39;, [
+            &#39;title&#39; =&gt; &#39;Меню ресторана&#39;,
+            &#39;dishes&#39; =&gt; $dishes,
+            &#39;search&#39; =&gt; $search,
+            &#39;sort&#39; =&gt; $sort,
+        ]);
+    }
+
+    // GET /catalog/3
+    public function show(int $id)
+    {
+        $dish = collect($this-&gt;dishes())-&gt;firstWhere(&#39;id&#39;, $id);
+        abort_if(! $dish, 404);
+
+        return view(&#39;catalog.show&#39;, [&#39;title&#39; =&gt; $dish[&#39;name&#39;], &#39;dish&#39; =&gt; $dish]);
+    }
+
+    // GET /catalog/code/SAL-101
+    public function byCode(string $code)
+    {
+        $dish = collect($this-&gt;dishes())-&gt;firstWhere(&#39;code&#39;, $code);
+        abort_if(! $dish, 404);
+
+        return view(&#39;catalog.show&#39;, [&#39;title&#39; =&gt; $dish[&#39;name&#39;], &#39;dish&#39; =&gt; $dish]);
+    }
+
+    // GET /catalog/stats
+    public function stats()
+    {
+        $dishes = collect($this-&gt;dishes());
+
+        return view(&#39;catalog.stats&#39;, [
+            &#39;title&#39; =&gt; &#39;Статистика меню&#39;,
+            &#39;count&#39; =&gt; $dishes-&gt;count(),
+            &#39;avgPrice&#39; =&gt; $dishes-&gt;avg(&#39;price&#39;),
+            &#39;minPrice&#39; =&gt; $dishes-&gt;min(&#39;price&#39;),
+            &#39;maxPrice&#39; =&gt; $dishes-&gt;max(&#39;price&#39;),
+        ]);
+    }
+
+    // GET /catalog/section/Салаты или /catalog/section
+    public function bySection(?string $section = null)
+    {
+        if (! $section) {
+            $sections = collect($this-&gt;sections())
+                -&gt;sortBy(&#39;sort_order&#39;)
+                -&gt;pluck(&#39;name&#39;)
+                -&gt;values();
+
+            return view(&#39;catalog.sections&#39;, [
+                &#39;title&#39; =&gt; &#39;Разделы меню&#39;,
+                &#39;sections&#39; =&gt; $sections,
+            ]);
+        }
+
+        $dishes = collect($this-&gt;dishes())-&gt;where(&#39;section&#39;, $section);
+
+        return view(&#39;catalog.index&#39;, [
+            &#39;title&#39; =&gt; &quot;Блюда раздела: {$section}&quot;,
+            &#39;dishes&#39; =&gt; $dishes,
+            &#39;search&#39; =&gt; null,
+            &#39;sort&#39; =&gt; &#39;name&#39;,
+        ]);
+    }
+}
+</code></pre>
+<h3><code>app/Http/Controllers/PageController.php</code></h3>
+<pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class PageController extends Controller
+{
+    public function feedbackForm()
+    {
+        return view(&#39;feedback&#39;, [&#39;title&#39; =&gt; &#39;Обратная связь&#39;]);
+    }
+
+    public function feedbackSend(Request $request)
+    {
+        $name = $request-&gt;input(&#39;name&#39;, &#39;Аноним&#39;);
+        $message = $request-&gt;input(&#39;message&#39;);
+
+        return redirect()
+            -&gt;route(&#39;feedback.form&#39;)
+            -&gt;with(&#39;status&#39;, &quot;Спасибо, {$name}! Сообщение получено: {$message}&quot;);
+    }
+}
+</code></pre>
+<h3><code>resources/views/layouts/app.blade.php</code></h3>
+<pre><code class="language-blade">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;{{ $title ?? &#39;Без названия&#39; }} — {{ config(&#39;app.name&#39;) }}&lt;/title&gt;
+    &lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+
+&lt;body class=&quot;d-flex flex-column min-vh-100&quot;&gt;
+    &lt;nav class=&quot;navbar navbar-expand bg-dark navbar-dark mb-4&quot;&gt;
+        &lt;div class=&quot;container&quot;&gt;
+            &lt;a class=&quot;navbar-brand&quot; href=&quot;{{ route(&#39;catalog.index&#39;) }}&quot;&gt;{{ config(&#39;app.name&#39;) }}&lt;/a&gt;
+            &lt;a class=&quot;nav-link text-light&quot; href=&quot;{{ route(&#39;catalog.section&#39;) }}&quot;&gt;Разделы меню&lt;/a&gt;
+            &lt;a class=&quot;nav-link text-light&quot; href=&quot;{{ route(&#39;catalog.stats&#39;) }}&quot;&gt;Статистика&lt;/a&gt;
+            &lt;a class=&quot;nav-link text-light&quot; href=&quot;{{ route(&#39;feedback.form&#39;) }}&quot;&gt;Обратная связь&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+    &lt;main class=&quot;container flex-grow-1&quot;&gt;
+        @if (session(&#39;status&#39;))
+            &lt;div class=&quot;alert alert-success&quot;&gt;{{ session(&#39;status&#39;) }}&lt;/div&gt;
+        @endif
+        @yield(&#39;content&#39;)
+    &lt;/main&gt;
+    &lt;footer class=&quot;bg-light border-top py-3 mt-4&quot;&gt;
+        &lt;div class=&quot;container small text-muted&quot;&gt;
+            {{ config(&#39;lab.student&#39;) }} ({{ config(&#39;lab.group&#39;) }}, N = {{ config(&#39;lab.number&#39;) }})
+            · код занятия: &lt;strong&gt;{{ config(&#39;lab.code&#39;) }}&lt;/strong&gt;
+            · {{ now()-&gt;format(&#39;d.m.Y H:i:s&#39;) }}
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre>
+<h3><code>resources/views/catalog/index.blade.php</code></h3>
+<pre><code class="language-blade">@extends(&#39;layouts.app&#39;)
+
+@section(&#39;content&#39;)
+    &lt;h1&gt;{{ $title }}&lt;/h1&gt;
+
+    &lt;form method=&quot;GET&quot; action=&quot;{{ route(&#39;catalog.index&#39;) }}&quot; class=&quot;row g-2 mb-3&quot;&gt;
+        &lt;div class=&quot;col-auto&quot;&gt;
+            &lt;input type=&quot;text&quot; name=&quot;q&quot; value=&quot;{{ $search }}&quot; class=&quot;form-control&quot; placeholder=&quot;Название блюда...&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col-auto&quot;&gt;
+            &lt;select name=&quot;sort&quot; class=&quot;form-select&quot;&gt;
+                &lt;option value=&quot;name&quot; @selected($sort === &#39;name&#39;)&gt;По названию&lt;/option&gt;
+                &lt;option value=&quot;price&quot; @selected($sort === &#39;price&#39;)&gt;По цене&lt;/option&gt;
+                &lt;option value=&quot;calories&quot; @selected($sort === &#39;calories&#39;)&gt;По калорийности&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col-auto&quot;&gt;&lt;button class=&quot;btn btn-secondary&quot;&gt;Найти&lt;/button&gt;&lt;/div&gt;
+    &lt;/form&gt;
+
+    &lt;table class=&quot;table&quot;&gt;
+        &lt;tr&gt;
+            &lt;th&gt;№&lt;/th&gt;
+            &lt;th&gt;Код&lt;/th&gt;
+            &lt;th&gt;Название&lt;/th&gt;
+            &lt;th&gt;Раздел&lt;/th&gt;
+            &lt;th&gt;Вес, г&lt;/th&gt;
+            &lt;th&gt;Цена&lt;/th&gt;
+            &lt;th&gt;Веган&lt;/th&gt;
+        &lt;/tr&gt;
+        @forelse ($dishes as $dish)
+            &lt;tr&gt;
+                &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                &lt;td&gt;{{ $dish[&#39;code&#39;] }}&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;a href=&quot;{{ route(&#39;catalog.show&#39;, [&#39;id&#39; =&gt; $dish[&#39;id&#39;]]) }}&quot;&gt;{{ $dish[&#39;name&#39;] }}&lt;/a&gt;
+                &lt;/td&gt;
+                &lt;td&gt;
+                    &lt;a href=&quot;{{ route(&#39;catalog.section&#39;, [&#39;section&#39; =&gt; $dish[&#39;section&#39;]]) }}&quot;&gt;{{ $dish[&#39;section&#39;] }}&lt;/a&gt;
+                &lt;/td&gt;
+                &lt;td&gt;{{ $dish[&#39;weight_g&#39;] }}&lt;/td&gt;
+                &lt;td&gt;{{ number_format($dish[&#39;price&#39;], 2, &#39;,&#39;, &#39; &#39;) }} ₽&lt;/td&gt;
+                &lt;td&gt;
+                    @if ($dish[&#39;is_vegan&#39;])
+                        &lt;span class=&quot;badge bg-success&quot;&gt;Веган&lt;/span&gt;
+                    @else
+                        &lt;span class=&quot;text-muted&quot;&gt;Нет&lt;/span&gt;
+                    @endif
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        @empty
+            &lt;tr&gt;
+                &lt;td colspan=&quot;7&quot; class=&quot;text-muted&quot;&gt;Ничего не найдено.&lt;/td&gt;
+            &lt;/tr&gt;
+        @endforelse
+    &lt;/table&gt;
+@endsection
+</code></pre>
+<h3><code>resources/views/catalog/show.blade.php</code></h3>
+<pre><code class="language-blade">@extends(&#39;layouts.app&#39;)
+
+@section(&#39;content&#39;)
+    &lt;h1&gt;{{ $dish[&#39;name&#39;] }}&lt;/h1&gt;
+
+    &lt;dl class=&quot;row&quot;&gt;
+        &lt;dt class=&quot;col-sm-3&quot;&gt;Код&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-9&quot;&gt;{{ $dish[&#39;code&#39;] }}&lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-3&quot;&gt;Раздел меню&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-9&quot;&gt;
+            &lt;a href=&quot;{{ route(&#39;catalog.section&#39;, [&#39;section&#39; =&gt; $dish[&#39;section&#39;]]) }}&quot;&gt;{{ $dish[&#39;section&#39;] }}&lt;/a&gt;
+        &lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-3&quot;&gt;Вес&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-9&quot;&gt;{{ $dish[&#39;weight_g&#39;] }} г&lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-3&quot;&gt;Цена&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-9&quot;&gt;{{ number_format($dish[&#39;price&#39;], 2, &#39;,&#39;, &#39; &#39;) }} ₽&lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-3&quot;&gt;Калорийность&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-9&quot;&gt;{{ $dish[&#39;calories&#39;] }} ккал&lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-3&quot;&gt;Веганское блюдо&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-9&quot;&gt;
+            @if ($dish[&#39;is_vegan&#39;])
+                &lt;span class=&quot;badge bg-success&quot;&gt;Веган&lt;/span&gt;
+            @else
+                Нет
+            @endif
+        &lt;/dd&gt;
+    &lt;/dl&gt;
+
+    &lt;a href=&quot;{{ route(&#39;catalog.index&#39;) }}&quot;&gt;&amp;larr; К меню&lt;/a&gt;
+@endsection
+</code></pre>
+<h3><code>resources/views/feedback.blade.php</code></h3>
+<pre><code class="language-blade">@extends(&#39;layouts.app&#39;)
+
+@section(&#39;content&#39;)
+    &lt;h1&gt;{{ $title }}&lt;/h1&gt;
+
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#39;feedback.send&#39;) }}&quot; class=&quot;col-md-6&quot;&gt;
+        @csrf
+        &lt;input type=&quot;text&quot; name=&quot;name&quot; class=&quot;form-control mb-2&quot; placeholder=&quot;Имя&quot;&gt;
+        &lt;textarea name=&quot;message&quot; class=&quot;form-control mb-2&quot; rows=&quot;3&quot; placeholder=&quot;Сообщение&quot;&gt;&lt;/textarea&gt;
+        &lt;button class=&quot;btn btn-primary&quot;&gt;Отправить&lt;/button&gt;
+    &lt;/form&gt;
+@endsection
+</code></pre>
+<h3><code>resources/views/catalog/stats.blade.php</code></h3>
+<pre><code class="language-blade">@extends(&#39;layouts.app&#39;)
+
+@section(&#39;content&#39;)
+    &lt;h1&gt;{{ $title }}&lt;/h1&gt;
+
+    &lt;dl class=&quot;row&quot;&gt;
+        &lt;dt class=&quot;col-sm-4&quot;&gt;Количество блюд&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-8&quot;&gt;{{ $count }}&lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-4&quot;&gt;Средняя цена&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-8&quot;&gt;{{ number_format($avgPrice, 2, &#39;,&#39;, &#39; &#39;) }} ₽&lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-4&quot;&gt;Минимальная цена&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-8&quot;&gt;{{ number_format($minPrice, 2, &#39;,&#39;, &#39; &#39;) }} ₽&lt;/dd&gt;
+
+        &lt;dt class=&quot;col-sm-4&quot;&gt;Максимальная цена&lt;/dt&gt;
+        &lt;dd class=&quot;col-sm-8&quot;&gt;{{ number_format($maxPrice, 2, &#39;,&#39;, &#39; &#39;) }} ₽&lt;/dd&gt;
+    &lt;/dl&gt;
+
+    &lt;a href=&quot;{{ route(&#39;catalog.index&#39;) }}&quot;&gt;&amp;larr; К меню&lt;/a&gt;
+@endsection
+</code></pre>
+<h3><code>resources/views/catalog/sections.blade.php</code></h3>
+<pre><code class="language-blade">@extends(&#39;layouts.app&#39;)
+
+@section(&#39;content&#39;)
+    &lt;h1&gt;{{ $title }}&lt;/h1&gt;
+
+    &lt;ul class=&quot;list-group col-md-6 mb-3&quot;&gt;
+        @forelse ($sections as $section)
+            &lt;li class=&quot;list-group-item&quot;&gt;
+                &lt;a href=&quot;{{ route(&#39;catalog.section&#39;, [&#39;section&#39; =&gt; $section]) }}&quot;&gt;{{ $section }}&lt;/a&gt;
+            &lt;/li&gt;
+        @empty
+            &lt;li class=&quot;list-group-item text-muted&quot;&gt;Разделов нет.&lt;/li&gt;
+        @endforelse
+    &lt;/ul&gt;
+
+    &lt;a href=&quot;{{ route(&#39;catalog.index&#39;) }}&quot;&gt;&amp;larr; К меню&lt;/a&gt;
+@endsection
+</code></pre>
+<h3><code>resources/views/errors/404.blade.php</code></h3>
+<pre><code class="language-blade">@extends(&#39;layouts.app&#39;, [&#39;title&#39; =&gt; &#39;404 — Страница не найдена&#39;])
+
+@section(&#39;content&#39;)
+    &lt;div class=&quot;py-5 text-center&quot;&gt;
+        &lt;h1 class=&quot;display-4&quot;&gt;404&lt;/h1&gt;
+        &lt;p class=&quot;lead&quot;&gt;Страница не найдена.&lt;/p&gt;
+        &lt;p&gt;
+            Запрошенный путь:
+            &lt;code&gt;{{ request()-&gt;path() }}&lt;/code&gt;
+        &lt;/p&gt;
+        &lt;p class=&quot;text-muted&quot;&gt;Евполов Владислав, П-24-67б&lt;/p&gt;
+        &lt;a href=&quot;{{ route(&#39;catalog.index&#39;) }}&quot; class=&quot;btn btn-primary&quot;&gt;&amp;larr; К меню&lt;/a&gt;
+    &lt;/div&gt;
+@endsection
+</code></pre>
+<hr>
+<h2>10. Git</h2>
+<p>История коммитов после упорядочивания:</p>
+<pre><code class="language-text">870a2c1 ЛПР18: тесты каталога
+fd6ed25 ЛПР18 ⭐: задания повышенного уровня
+2981fdf ЛПР18 п.6: POST-форма обратной связи
+1c7f706 ЛПР18 п.5: Blade-шаблоны
+5c9fd20 ЛПР18 п.4: контроллер каталога
+0c2ac5e ЛПР18 п.3: маршруты с параметрами
+7d63004 ЛПР18 п.2: настройки .env и config/lab.php
+c6292bc ЛПР18 п.1: установка Laravel
+</code></pre>
+<p>Полный вывод <code>git log --date=iso --stat</code> сохранён в файле <code>git-log-lpr18.txt</code> (в корне репозитория и в папке <code>report/</code>).</p>
+<p>Результат тестов:</p>
+<pre><code class="language-text">php artisan test
+12 passed (40 assertions)
+</code></pre>
+</body></html>
