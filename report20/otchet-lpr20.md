@@ -126,7 +126,9 @@
 
 - **Симптом:** При выполнении `php lpr-evpo\artisan test --filter=DishApiTest` из корневого каталога репозитория `C:\OSPanel\home\kife-lpr20` команда завершилась с кодом 1 и ошибкой `Could not open input file: vendor/phpunit/phpunit/phpunit`.
 - **Причина:** Команда `artisan test` запускает дочерний процесс PHPUnit по относительному пути `vendor/phpunit/phpunit/phpunit` от текущей рабочей директории терминала, а сам Laravel-проект расположен в подпапке `lpr-evpo/`.
-- **Исправление:** Выполнен переход в каталог проекта (`cd lpr-evpo`) перед запуском `php artisan test --filter=DishApiTest`, после чего все 5 Feature-тестов (71 assertion) успешно прошли за 208 мс.
+- **Исправление:** выполнен переход в каталог проекта (`cd lpr-evpo`) перед запуском `php artisan test --filter=DishApiTest`, после чего все 5 Feature-тестов (71 assertion) успешно прошли.
+
+![Ошибка 2: Could not open input file и успешный прогон DishApiTest в Windows Terminal](screenshots/14-cmd-error-phpunit.png)
 
 ### Ошибка 3. `422 Unprocessable Entity` при отправке неполных данных (`POST {}` и `PUT` с одним полем)
 
@@ -152,17 +154,9 @@
 | `DELETE` | `/api/dishes/{dish}` | Bearer (Sanctum) | параметр пути `{dish}` | `204` (пустое тело), `401`, `404` |
 | `GET` | `/api/dishes-stats` | нет | — (агрегат `STAT = max` по `price` всего и по `MenuSection`) | `200` |
 
-Вывод `php artisan route:list --path=api`:
-```text
-  GET|HEAD   api/dishes ............ api.dishes.index › Api\DishController@index
-  POST       api/dishes ............ api.dishes.store › Api\DishController@store
-  GET|HEAD   api/dishes-stats ...... api.dishes.stats › Api\DishController@stats
-  GET|HEAD   api/dishes/{dish} ..... api.dishes.show › Api\DishController@show
-  PUT|PATCH  api/dishes/{dish} ..... api.dishes.update › Api\DishController@update
-  DELETE     api/dishes/{dish} ..... api.dishes.destroy › Api\DishController@destroy
-  POST       api/login ............. api.login › Api\AuthController@login
-  GET|HEAD   api/ping .............. routes/api.php:7
-```
+Вывод `php artisan route:list --path=api` в Windows Terminal:
+
+![Список API-маршрутов: php artisan route:list --path=api](screenshots/13-cmd-route-list.png)
 
 ---
 
@@ -698,11 +692,6 @@ class LogApiRequest
 
 Полная история коммитов сохранена в файлах `git-log-lpr20.txt` (в корне проекта и в папке `report20/git-log-lpr20.txt`), а выводы консольных команд — в `report20/vyvody-komand.txt`.
 
-Ключевые коммиты ЛПР № 20:
-```text
-ba762b6 ЛПР20 п.5: коллекция Postman
-2b7b122 ЛПР20 ⭐: задания повышенного уровня
-353a989 ЛПР20 п.4: ошибки в JSON
-335a506 ЛПР20 п.3: API-контроллер
-869c1c4 ЛПР20 п.2: формат ответа и ресурс
-```
+История коммитов ЛПР № 20 и файлы Postman в Windows Terminal:
+
+![История коммитов git log и файлы коллекции Postman в Windows Terminal](screenshots/15-cmd-git-log.png)

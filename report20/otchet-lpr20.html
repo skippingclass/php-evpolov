@@ -533,8 +533,13 @@
     <ul>
       <li><strong>Симптом:</strong> запуск <code>php lpr-evpo\artisan test --filter=DishApiTest</code> из корня <code>C:\OSPanel\home\kife-lpr20</code> завершился с кодом 1.</li>
       <li><strong>Причина:</strong> команда <code>artisan test</code> обращается к <code>vendor/phpunit/phpunit/phpunit</code> относительно текущей рабочей директории терминала, а Laravel-приложение находится в подкаталоге <code>lpr-evpo/</code>.</li>
-      <li><strong>Исправление:</strong> выполнен переход <code>cd lpr-evpo</code> перед запуском <code>php artisan test --filter=DishApiTest</code> — все 5 тестов (71 assertion) успешно пройдены за 208 мс.</li>
+      <li><strong>Исправление:</strong> выполнен переход <code>cd lpr-evpo</code> перед запуском <code>php artisan test --filter=DishApiTest</code> — все 5 тестов (71 assertion) успешно пройдены.</li>
     </ul>
+
+    <figure class="m3-shot">
+      <img src="screenshots/14-cmd-error-phpunit.png" alt="Ошибка 2 и прогон DishApiTest в Windows Terminal">
+      <figcaption>Ошибка 2 (терминал Windows) — запуск artisan test из корня и успешный прогон DishApiTest из lpr-evpo</figcaption>
+    </figure>
 
     <h3>Ошибка 3. <code>422 Unprocessable Entity</code> при неполных данных (<code>POST {}</code> и <code>PUT</code> с одним полем)</h3>
     <ul>
@@ -614,15 +619,10 @@
       </tbody>
     </table>
 
-    <div class="m3-file-pill">php artisan route:list --path=api</div>
-    <pre><code>  GET|HEAD   api/dishes ............ api.dishes.index › Api\DishController@index
-  POST       api/dishes ............ api.dishes.store › Api\DishController@store
-  GET|HEAD   api/dishes-stats ...... api.dishes.stats › Api\DishController@stats
-  GET|HEAD   api/dishes/{dish} ..... api.dishes.show › Api\DishController@show
-  PUT|PATCH  api/dishes/{dish} ..... api.dishes.update › Api\DishController@update
-  DELETE     api/dishes/{dish} ..... api.dishes.destroy › Api\DishController@destroy
-  POST       api/login ............. api.login › Api\AuthController@login
-  GET|HEAD   api/ping .............. routes/api.php:7</code></pre>
+    <figure class="m3-shot">
+      <img src="screenshots/13-cmd-route-list.png" alt="php artisan route:list --path=api в Windows Terminal">
+      <figcaption>Вывод команды php artisan route:list --path=api в Windows Terminal (8 маршрутов API)</figcaption>
+    </figure>
 
     <div class="m3-section-header"><span class="m3-section-num">5</span><span class="m3-section-title">Листинги исходного кода</span></div>
 
@@ -1139,13 +1139,10 @@ class LogApiRequest
 
     <p>Полная история коммитов сохранена в <code>git-log-lpr20.txt</code> (в корне проекта и в <code>report20/git-log-lpr20.txt</code>), а выводы консольных команд — в <code>report20/vyvody-komand.txt</code>.</p>
 
-    <div class="m3-file-pill">git log --oneline -n 6</div>
-    <pre><code>ba762b6 ЛПР20 п.5: коллекция Postman
-2b7b122 ЛПР20 ⭐: задания повышенного уровня
-353a989 ЛПР20 п.4: ошибки в JSON
-335a506 ЛПР20 п.3: API-контроллер
-869c1c4 ЛПР20 п.2: формат ответа и ресурс
-a5e7734 ЛПР19: скриншоты CMD Windows 11 в отчёте</code></pre>
+    <figure class="m3-shot">
+      <img src="screenshots/15-cmd-git-log.png" alt="git log и файлы Postman в Windows Terminal">
+      <figcaption>История коммитов git log -n 6 --oneline и экспортированные файлы Postman в Windows Terminal</figcaption>
+    </figure>
   </main>
 </body>
 </html>
